@@ -1,219 +1,767 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>工地即時資訊與自主檢查系統</title>
-  <style>
-    :root {
-      --primary: #1e3a5f;
-      --accent: #0284c7;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --ok: #16a34a;
-      --no: #dc2626;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 40px; }
-    
-    /* 頂部導覽與分頁切換 */
-    header { background: var(--primary); color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-    header h1 { margin: 0 0 10px 0; font-size: 18px; letter-spacing: 0.5px; }
-    .tabs { display: flex; gap: 8px; }
-    .tab-btn {
-      flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
-      background: rgba(255,255,255,0.15); color: #e2e8f0; cursor: pointer; transition: 0.2s;
-    }
-    .tab-btn.active { background: #fff; color: var(--primary); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>工地動態即時資訊與自主檢查中心</title>
+    <style>
+        :root {
+            --bg-dark: #0b1120;
+            --card-dark: #111827;
+            --surface-dark: #0f172a;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary-blue: #2563eb;
+            --accent-sky: #0284c7;
+            --accent-green: #16a34a;
+            --warning-red: #dc2626;
+            --border-color: #1f2937;
+            --border-subtle: #334155;
+        }
 
-    .container { max-width: 640px; margin: 0 auto; padding: 14px; }
-    .panel { display: none; }
-    .panel.active { display: block; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
 
-    /* 卡片區塊 */
-    .card { background: var(--card); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
-    .card-title { font-size: 16px; font-weight: 700; margin: 0 0 12px 0; color: var(--primary); border-left: 4px solid var(--accent); padding-left: 8px; }
+        html, body {
+            width: 100%;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            padding-bottom: 40px;
+        }
 
-    /* 即時資訊看板樣式 */
-    .notice-list { margin: 0; padding-left: 20px; line-height: 1.6; color: #b91c1c; font-weight: 600; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 10px 6px; text-align: left; }
-    th { background: #f8fafc; color: var(--muted); font-weight: 600; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; }
-    .badge-ok { background: #dcfce7; color: #166534; }
-    .badge-warn { background: #fef9c3; color: #854d0e; }
+        body {
+            padding: 6px;
+        }
 
-    .heat-box { background: #0f2942; color: #fff; border-radius: 12px; padding: 16px; text-align: center; }
-    .lang-btns { display: flex; justify-content: center; gap: 6px; margin: 10px 0; }
-    .lang-btn { padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #fff; font-size: 13px; cursor: pointer; }
-    .lang-btn.active { background: #eab308; color: #0f172a; border-color: #eab308; font-weight: 700; }
-    .heat-level { font-size: 22px; font-weight: 800; color: #4ade80; margin: 8px 0; }
+        .header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-dark);
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+        }
 
-    /* 表單欄位樣式 */
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    input[type="text"], input[type="date"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; background: #fff;
-    }
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
 
-    /* 檢查項目列 */
-    .check-item { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
-    .check-item-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
-    .check-item-std { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .radio-group { display: flex; gap: 8px; }
-    .radio-group label {
-      flex: 1; text-align: center; padding: 8px 4px; border: 1px solid var(--border); border-radius: 8px;
-      background: #fff; margin: 0; cursor: pointer; font-size: 14px;
-    }
-    .radio-group input { display: none; }
-    .radio-group input:checked + span { display: block; font-weight: 700; }
-    .radio-group label:has(input[value="合格"]:checked) { background: #dcfce7; border-color: var(--ok); color: #166534; }
-    .radio-group label:has(input[value="不合格"]:checked) { background: #fee2e2; border-color: var(--no); color: #991b1b; }
-    .radio-group label:has(input[value="不適用"]:checked) { background: #e2e8f0; border-color: #64748b; color: #334155; }
+        .header-title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-    /* 手寫簽名板 */
-    .sig-wrapper { border: 2px dashed #94a3b8; border-radius: 10px; background: #fff; position: relative; touch-action: none; }
-    canvas { width: 100%; height: 180px; display: block; border-radius: 8px; }
-    .sig-hint { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #94a3b8; pointer-events: none; font-size: 14px; }
-    .sig-actions { display: flex; justify-content: flex-end; margin-top: 6px; }
-    .btn-clear { background: #e2e8f0; color: #334155; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+        .header-title {
+            font-size: 21px;
+            font-weight: bold;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
 
-    /* 送出按鈕與狀態提示 */
-    .btn-submit {
-      width: 100%; padding: 14px; border: none; border-radius: 10px; background: var(--accent); color: #fff;
-      font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px;
-    }
-    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-jump {
-      width: 100%; padding: 13px; border: none; border-radius: 10px; background: var(--primary); color: #fff;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-    }
-    .status-msg { margin-top: 12px; padding: 12px; border-radius: 8px; font-size: 14px; display: none; text-align: center; font-weight: 600; }
-    .status-ok { display: block; background: #dcfce7; color: #166534; }
-    .status-err { display: block; background: #fee2e2; color: #991b1b; }
-  </style>
+        .live-badge {
+            background: rgba(37, 99, 235, 0.2);
+            color: #60a5fa;
+            border: 1px solid #2563eb;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .header-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .visitor-counter-box {
+            display: flex;
+            gap: 15px;
+            background: var(--surface-dark);
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+
+        .counter-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 10px;
+            color: #94a3b8;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+            white-space: nowrap;
+        }
+
+        .counter-item img {
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .lang-container {
+            display: flex;
+            gap: 6px;
+        }
+
+        .lang-btn {
+            background: #1e293b;
+            color: #cbd5e1;
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: #3b82f6;
+        }
+
+        .mode-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .mode-tab-btn {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: var(--card-dark);
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-tab-btn.active {
+            background: var(--primary-blue);
+            color: #ffffff;
+            border-color: #60a5fa;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .notice-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .notice-card, .section-box, .metric-card, .info-panel {
+            background: var(--card-dark);
+            border-radius: 12px;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .notice-card.alert {
+            border-left: 5px solid var(--warning-red);
+            background: linear-gradient(135deg, #111827 0%, #1f1a1a 100%);
+        }
+
+        .notice-card.info {
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .notice-card-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notice-card.alert .notice-card-title { color: #f87171; }
+        .notice-card.info .notice-card-title { color: #60a5fa; }
+
+        .notice-badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.08);
+            color: #94a3b8;
+            letter-spacing: 0.5px;
+        }
+
+        .notice-content {
+            font-size: 14px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            color: #cbd5e1;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+
+        .section-box {
+            margin-bottom: 16px;
+        }
+
+        .section-header, .info-panel-header {
+            font-size: 16px;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .sync-badge {
+            font-size: 11px;
+            background: rgba(22, 163, 74, 0.15);
+            color: #4ade80;
+            border: 1px solid #16a34a;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+
+        .custom-table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+            color: #f8fafc;
+            background-color: var(--surface-dark);
+        }
+
+        .custom-table th {
+            background-color: #1e293b;
+            color: #94a3b8;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        .custom-table td {
+            padding: 10px;
+            font-size: 13px;
+            border-bottom: 1px solid #1e293b;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .custom-table tr:hover {
+            background-color: rgba(30, 41, 59, 0.5);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 11px;
+        }
+        .status-approved { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #16a34a; }
+        .status-done { background: rgba(37, 99, 235, 0.2); color: #60a5fa; border: 1px solid #2563eb; }
+
+        .grid-2x2, .bottom-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .metric-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-badge {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: #1e293b;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .heat-box {
+            border-radius: 8px;
+            padding: 14px;
+            text-align: center;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        .heat-green { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
+        .heat-yellow { background: linear-gradient(135deg, #ca8a04 0%, #a16207 100%); }
+        .heat-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+        .heat-red { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+
+        .heat-level {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .heat-desc {
+            font-size: 12px;
+            color: #fef08a;
+        }
+
+        .metric-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            white-space: pre-wrap;
+            background: var(--surface-dark);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #1e293b;
+        }
+
+        .access-status-text {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #ef4444;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .wind-input {
+            width: 100%;
+            background: var(--surface-dark);
+            border: 1px solid var(--border-subtle);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .wind-result {
+            background: var(--surface-dark);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            font-size: 14px;
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        .legal-notice-box {
+            background: var(--surface-dark);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        /* 自主檢查表單樣式（深色系整合） */
+        .check-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #e2e8f0;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-size: 15px;
+            background: var(--surface-dark);
+            color: #f8fafc;
+        }
+
+        .check-item {
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: var(--surface-dark);
+        }
+
+        .check-item-title {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 4px;
+            color: #f8fafc;
+        }
+
+        .check-item-std {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .radio-group label {
+            flex: 1;
+            text-align: center;
+            padding: 8px 4px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background: var(--card-dark);
+            color: #e2e8f0;
+            margin: 0;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .radio-group input {
+            display: none;
+        }
+
+        .radio-group input:checked + span {
+            display: block;
+            font-weight: 700;
+        }
+
+        .radio-group label:has(input[value="合格"]:checked) {
+            background: rgba(22, 163, 74, 0.25);
+            border-color: #22c55e;
+            color: #86efac;
+        }
+
+        .radio-group label:has(input[value="不合格"]:checked) {
+            background: rgba(220, 38, 38, 0.25);
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .radio-group label:has(input[value="不適用"]:checked) {
+            background: rgba(148, 163, 184, 0.25);
+            border-color: #94a3b8;
+            color: #e2e8f0;
+        }
+
+        .sig-wrapper {
+            border: 2px dashed var(--border-subtle);
+            border-radius: 10px;
+            background: #ffffff;
+            position: relative;
+            touch-action: none;
+        }
+
+        canvas {
+            width: 100%;
+            height: 180px;
+            display: block;
+            border-radius: 8px;
+        }
+
+        .sig-hint {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #94a3b8;
+            pointer-events: none;
+            font-size: 14px;
+        }
+
+        .sig-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+
+        .btn-clear {
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent-sky);
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-submit:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .btn-jump {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary-blue);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status-ok {
+            display: block;
+            background: rgba(22, 163, 74, 0.2);
+            color: #86efac;
+            border: 1px solid #16a34a;
+        }
+
+        .status-err {
+            display: block;
+            background: rgba(220, 38, 38, 0.2);
+            color: #fca5a5;
+            border: 1px solid #dc2626;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-  <h1>湖口新建工程｜即時資訊與自檢</h1>
-  <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('info')">工地即時資訊</button>
-    <button class="tab-btn" onclick="switchTab('check')">每日自檢表＋簽名</button>
-  </div>
-</header>
+    <div class="header-bar">
+        <div class="header-left">
+            <div class="header-title-row">
+                <span class="header-title">🏗️ 工地動態即時資訊中心</span>
+                <span class="live-badge">Live System</span>
+            </div>
+            <div id="update-time" class="header-subtitle">現場安衛管理、作業管制與化學品動態監控</div>
+        </div>
 
-<div class="container">
+        <div class="header-right">
+            <div class="visitor-counter-box">
+                <div class="counter-item">
+                    <span class="counter-label">TODAY</span>
+                    <img id="today-img" alt="Today"/>
+                </div>
+                <div class="counter-item">
+                    <span class="counter-label">TOTAL</span>
+                    <img src="https://count.getloli.com/@testfttpc?name=testfttpc&theme=sketch-2&padding=7&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true" alt="Total"/>
+                </div>
+            </div>
 
-  <!-- ==================== 分頁一：工地即時資訊（免實名） ==================== -->
-  <div id="panel-info" class="panel active">
-    <div class="card">
-      <div class="card-title">今日安全注意事項</div>
-      <ol class="notice-list">
-        <li>施工前務必確認個人防護具（安全帽、安全帶）穿戴完整。</li>
-        <li>施工區域全區禁止吸菸與飲用含酒精飲料。</li>
-        <li>高風險作業前須完成檢點並確認作業主管在場。</li>
-      </ol>
+            <div class="lang-container">
+                <button class="lang-btn active" onclick="switchLang('zh', this)">繁中</button>
+                <button class="lang-btn" onclick="switchLang('id', this)">ID</button>
+                <button class="lang-btn" onclick="switchLang('vi', this)">VI</button>
+            </div>
+        </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">今日作業管制公告</div>
-      <table>
-        <thead>
-          <tr>
-            <th>承攬廠商</th>
-            <th>施工工項</th>
-            <th>核準狀態</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>新時代-鋼構</td>
-            <td>室外吊掛作業</td>
-            <td><span class="badge badge-ok">核準</span></td>
-          </tr>
-          <tr>
-            <td>宏達-機電</td>
-            <td>高空作業車配管</td>
-            <td><span class="badge badge-warn">待檢點</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="mode-tabs">
+        <button id="tab-btn-info" class="mode-tab-btn active" onclick="switchModeTab('info')">📊 工地即時資訊</button>
+        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
     </div>
 
-    <div class="heat-box">
-      <div style="font-size: 16px; font-weight: 700;">熱危害指數 (Heat Index)</div>
-      <div class="lang-btns">
-        <button class="lang-btn active" onclick="setLang('zh', this)">繁體中文</button>
-        <button class="lang-btn" onclick="setLang('id', this)">Bahasa Indonesia</button>
-        <button class="lang-btn" onclick="setLang('vi', this)">Tiếng Việt</button>
-      </div>
-      <div class="heat-level" id="heat-title">綠色（一級）</div>
-      <div id="heat-desc" style="font-size: 14px; line-height: 1.5;">適當補充水分與鹽分，保持休息區通風。</div>
-    </div>
-
-    <div style="margin-top: 14px;">
-      <button class="btn-jump" onclick="switchTab('check')">已詳閱資訊 ➔ 前往填寫今日自檢表</button>
-    </div>
-  </div>
-
-  <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
-  <div id="panel-check" class="panel">
-    <form id="inspectForm" onsubmit="submitForm(event)">
-      <div class="card">
-        <div class="card-title">基本資料（必填）</div>
-        <div class="form-group">
-          <label>檢查日期</label>
-          <input type="date" id="checkDate" required />
-        </div>
-        <div class="form-group">
-          <label>承攬廠商 / 工班</label>
-          <select id="contractor" required>
-            <option value="">-- 請選擇承攬商 --</option>
-            <option value="新時代-鋼構">新時代-鋼構</option>
-            <option value="宏達-機電">宏達-機電</option>
-            <option value="大成-模板">大成-模板</option>
-            <option value="永興-泥作">永興-泥作</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>施工位置 / 區域</label>
-          <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
-        </div>
-        <div class="form-group">
-          <label>檢查人員（領班/現場負責人）姓名</label>
-          <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">安全衛生自主檢查項目</div>
-
-        <div class="check-item">
-          <div class="check-item-title">1. 個人防護具穿戴</div>
-          <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
-          <div class="radio-group">
-            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
-            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
-            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
-          </div>
+    <!-- ==================== 分頁一：工地即時資訊 ==================== -->
+    <div id="panel-info" class="panel active">
+        <div class="notice-section">
+            <div class="notice-card alert">
+                <div class="notice-card-title">
+                    <span>⚠️ 今日注意事項</span>
+                    <span class="notice-badge">SAFETY ALERT</span>
+                </div>
+                <div id="content-safety" class="notice-content">載入中...</div>
+            </div>
+            <div class="notice-card info">
+                <div class="notice-card-title">
+                    <span>📢 工務所一般公告欄</span>
+                    <span class="notice-badge">GENERAL NOTICE</span>
+                </div>
+                <div id="content-office" class="notice-content">載入中...</div>
+            </div>
         </div>
 
-        <div class="check-item">
-          <div class="check-item-title">2. 開口與高處墜落防護</div>
-          <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
-          <div class="radio-group">
-            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
-            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
-            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
-          </div>
+        <div class="section-box">
+            <div class="section-header">
+                <span>📋 作業管制公告</span>
+                <span class="sync-badge">🟢 顯示昨天起至未來最新 6 筆</span>
+            </div>
+            <div class="table-container">
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>承攬廠商</th>
+                            <th>施工工項</th>
+                            <th>核准狀態</th>
+                            <th>檢點表</th>
+                            <th>預計開始時間</th>
+                            <th>預計結束時間</th>
+                            <th>申請人</th>
+                        </tr>
+                    </thead>
+                    <tbody id="permit-table-body">
+                        <tr><td colspan="7" style="padding:15px; color:#94a3b8;">資料載入中...</td></tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
 
-        <div class="check-item">
-          <div class="check-item-title">3. 移動式起重機／機具檢點</div>
-          <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
-          <div class="radio-group">
-            <label><input type="radio" name="item3" value="合格" req
+        <div class="grid-2x2">
+            <div class="metric-card">
+                <div class="metric-title">
+                    <span>🌡️ 熱危害指數</span>
+                    <span class="metric-badge">Heat Index</span>
+                </div>
+                <div id="heat-box-container" class="heat-box heat-yellow">
+                    <div id="heat-index-value" class="heat-level">黃色 (二級)</div>
+                    <div id="heat-index-desc" class="heat-desc">Moderate Risk / 中度風險</div>
+                </div>
+                <div id="heat-index-tip" class="metric-subtext">⏳ 每工作 1 小時休息 10 分鐘
+💧 提供陰涼休息場所與充足飲水</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">
+                    <span>🪜 上下設備使用狀況</span>
+                    <span class="metric-badge">Access Status</span>
+                </div>
+                <div id="access-equipment-status" class="metric-subtext access-status-text" style="height: 120px; overflow-y: auto;">
+                    載入中...
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">
+                    <span>💨 現場風速與風級計算</span>
+                    <span class="metric-badge">Beaufort Calc</span>
+                </div>
+                <div style="margin-bottom: 8px;">
+                    <input type="number" id="wind-speed-input" class="wind-input" placeholder="輸入測得風速 (m/s)" oninput="calculateWindScale(this.value)">
+                </div>
+                <div class="wind-result" id="wind-result-box">
+                    CALCULATED WIND SCALE: <span id="wind-scale-output" style="color: #f59e0b;">-- 級</span>
+                    <span id="sheet-wind-display" style="font-size:12px; color:#94a3b8; margin-left:5px;"></span>
+                </div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-title">
+                    <span>🧪 全廠危害性化學品管制</span>
+                    <span class="metric-badge">Chemical SDS</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; background: var(--surface-dark); padding: 10px; border-radius: 8px; border: 1px solid #1e293b;">
+                    <span style="font-size: 13px; color: #cbd5e1;">目前報備列管項目</span>
+                    <span id="chem-total-count" style="font-size: 16px; font-weight: bold; color: #38bdf8;">-- 項物料</span>
+                </div>
+                <div id="chem-list-content" style="font-size: 12px; color: #94a3b8; line-height: 1.4; max-height: 80px; overflow-y: auto; white-space: pre-wrap;">
+                    載入中...
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-sections">
+            <div class="info-panel">
+                <div class="info-panel-header">
+                    <span>🚨 最新逃生路線圖資</span>
+                    <span class="metric-badge">Evacuation Routes</span>
+                </div>
+                <div style="text-align: center; background: var(--surface-dark); padding: 10px; border-radius: 8px; border: 1px solid #1e293b;">
+                    <img id="escape-route-img"
+                         src=""
+                         alt="最新逃生路線圖"
+                         style="width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; cursor: pointer; display: none;"
+                         onclick="if(this.src) window.open(this.src, '_blank')">
+                    <div id="escape-route-loading" style="padding: 40px; color: #94a3b8; font-size: 13px;">載入最新逃生路線圖中...</div>
+                    <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
+                        🔍 點擊圖片可開啟高解析度原圖
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <div class="info-panel-header">
+                    <span>⚖️ 相關法令宣導與罰則提點</span>
+                    <span class="metric-badge">Legal Compliance</span>
+                </div>
+                <div class="legal-notice-box" id="legal-notice-content">
+                    載入中...
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1
