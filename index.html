@@ -1,4 +1,3 @@
-io版
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -250,6 +249,8 @@ io版
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
@@ -420,8 +421,14 @@ io版
 
         /* 自主檢查表單樣式（亮色系） */
         .check-container {
-            max-width: 720px;
+            max-width: 760px;
             margin: 0 auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
         }
 
         .form-group {
@@ -449,6 +456,69 @@ io版
             color: var(--text-dark);
         }
 
+        .done-box {
+            background: var(--surface-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .done-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .done-btns {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mini-btn {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            background: #ffffff;
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mini-btn.active {
+            background: var(--accent-sky);
+            color: #ffffff;
+            border-color: var(--accent-sky);
+        }
+
+        .mini-btn.sync {
+            color: var(--primary-blue);
+            border-color: #93c5fd;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 26px;
+            align-items: center;
+        }
+
+        .chip {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
         .check-item {
             border: 1px solid var(--border-color);
             border-radius: 10px;
@@ -460,19 +530,14 @@ io版
         .check-item-title {
             font-weight: 700;
             font-size: 15px;
-            margin-bottom: 4px;
+            margin-bottom: 8px;
             color: var(--text-dark);
-        }
-
-        .check-item-std {
-            font-size: 13px;
-            color: var(--text-muted);
-            margin-bottom: 10px;
         }
 
         .radio-group {
             display: flex;
             gap: 8px;
+            margin-bottom: 8px;
         }
 
         .radio-group label {
@@ -513,6 +578,16 @@ io版
             background: #e2e8f0;
             border-color: #64748b;
             color: #1e293b;
+        }
+
+        .item-note-input {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 7px;
+            font-size: 13px;
+            background: #ffffff;
+            color: var(--text-dark);
         }
 
         .sig-wrapper {
@@ -609,6 +684,30 @@ io版
             color: #991b1b;
             border: 1px solid #fca5a5;
         }
+
+        .gas-log-box {
+            background: var(--surface-light);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-body);
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .gas-log-item {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .gas-log-item:last-child {
+            margin-bottom: 0;
+        }
     </style>
 </head>
 <body>
@@ -647,7 +746,7 @@ io版
         <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
     </div>
 
-    <!-- ==================== 分頁一：工地即時資訊 ==================== -->
+<!-- ==================== 分頁一：工地即時資訊 ==================== -->
     <div id="panel-info" class="panel active">
         <div class="notice-section">
             <div class="notice-card alert">
@@ -779,30 +878,61 @@ io版
         </div>
     </div>
 
-    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
+    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名（CSV題庫＋GAS串聯） ==================== -->
     <div id="panel-check" class="panel">
         <div class="check-container">
-            <form id="inspectForm" onsubmit="submitForm(event)">
+            <form id="inspectForm">
                 <div class="section-box">
-                    <div class="section-header"><span>基本資料（必填）</span></div>
-                    <div class="form-group">
-                        <label for="checkDate">檢查日期</label>
-                        <input type="date" id="checkDate" required />
+                    <div class="section-header">
+                        <span>1. 基本資料與自檢表選單（必填）</span>
+                        <button type="button" id="btn-sync-checklist" class="mini-btn sync">🔄 同步題庫 CSV</button>
                     </div>
-                    <div class="form-group">
-                        <label for="contractor">承攬廠商 / 工班</label>
-                        <select id="contractor" required>
-                            <option value="">-- 請選擇承攬商 --</option>
-                            <option value="新時代-鋼構">新時代-鋼構</option>
-                            <option value="宏達-機電">宏達-機電</option>
-                            <option value="大成-模板">大成-模板</option>
-                            <option value="永興-泥作">永興-泥作</option>
-                        </select>
+
+                    <div class="done-box">
+                        <div class="done-top">
+                            <div style="font-size:13px; font-weight:700; color:var(--text-dark);">
+                                已完成檢點廠商 <span id="doneCount" style="color:var(--primary-blue);"></span>
+                            </div>
+                            <div class="done-btns">
+                                <button type="button" id="b-today" class="mini-btn active">當日已完成</button>
+                                <button type="button" id="b-week" class="mini-btn">本週有檢點</button>
+                                <button type="button" id="btn-sync-records" class="mini-btn sync">重整紀錄</button>
+                            </div>
+                        </div>
+                        <div id="doneChips" class="chips"></div>
                     </div>
-                    <div class="form-group">
-                        <label for="location">施工位置 / 區域</label>
-                        <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkDate">檢查日期</label>
+                            <input type="date" id="checkDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contractor">承攬廠商 / 工班（手填或選取）</label>
+                            <input type="text" id="contractor" list="vendorList" placeholder="請輸入或選擇承攬廠商名稱" required />
+                            <datalist id="vendorList">
+                                <option value="新時代-鋼構">
+                                <option value="宏達-機電">
+                                <option value="大成-模板">
+                                <option value="永興-泥作">
+                                <option value="兆申機電">
+                            </datalist>
+                        </div>
                     </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checklistSelect">自檢表選單（CSV 題庫）</label>
+                            <select id="checklistSelect" required>
+                                <option value="">-- 載入題庫中，請稍候 --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">施工位置 / 區域</label>
+                            <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
                         <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
@@ -810,41 +940,16 @@ io版
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header"><span>安全衛生自主檢查項目</span></div>
-
-                    <div class="check-item">
-                        <div class="check-item-title">1. 個人防護具穿戴</div>
-                        <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
+                    <div class="section-header">
+                        <span id="itemsHeader">2. 安全衛生自主檢查項目（請逐題實際檢點勾選）</span>
                     </div>
-
-                    <div class="check-item">
-                        <div class="check-item-title">2. 開口與高處墜落防護</div>
-                        <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
-                    </div>
-
-                    <div class="check-item">
-                        <div class="check-item-title">3. 移動式起重機／機具檢點</div>
-                        <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item3" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item3" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item3" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
+                    <div id="checklistItemsBox" style="color:#64748b; font-size:14px; padding:16px; text-align:center;">
+                        請先從上方「自檢表選單」選擇要檢點的表單
                     </div>
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header"><span>備註與現場簽名</span></div>
+                    <div class="section-header"><span>3. 備註與現場簽名</span></div>
                     <div class="form-group">
                         <label for="remark">缺失說明 / 改善備註（選填）</label>
                         <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請簡述位置與改善情形"></textarea>
@@ -856,12 +961,22 @@ io版
                             <div id="sigHint" class="sig-hint">請在此處手寫簽名</div>
                         </div>
                         <div class="sig-actions">
-                            <button type="button" class="btn-clear" onclick="clearSignature()">清除簽名</button>
+                            <button type="button" id="btn-clear-sig" class="btn-clear">清除簽名</button>
                         </div>
                     </div>
 
                     <button type="submit" id="submitBtn" class="btn-submit">送出自檢表</button>
                     <div id="statusMsg" class="status-msg"></div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-header">
+                        <span>4. GAS 串聯傳送紀錄</span>
+                        <button type="button" id="btn-clear-gas-logs" class="mini-btn">清除紀錄</button>
+                    </div>
+                    <div id="gasSyncLogList" class="gas-log-box">
+                        <div style="color:#64748b;">尚未有 GAS 傳送紀錄（送出自檢表後將顯示於此）。</div>
+                    </div>
                 </div>
             </form>
         </div>
@@ -871,23 +986,133 @@ io版
         const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
         const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
         const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
-        document.getElementById('today-img').src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
+        const todayImg = document.getElementById('today-img');
+        if (todayImg) {
+            todayImg.src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
+        }
 
-        const SHEET_INDICATOR_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
-        const SHEET_PERMIT_URL    = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
-        const GAS_WEB_APP_URL     = "https://script.google.com/macros/s/AKfycbyLZXMBpF4iP3t_ru1iw2CVCdDIolOe4wBCoHikNqFtPr-2up1B_ixgZWiXT--0YIuC/exec"; // 填入你的 Google Apps Script 網頁應用程式網址（/exec）
+        // ========== 工地即時資訊 CSV 網址 ==========
+        const SHEET_INDICATOR_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
+        const SHEET_PERMIT_URL      = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
+
+        // ========== 自主檢查表 CSV 網址 ==========
+        const SHEET_MASTER_CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=0&single=true&output=csv";
+        const SHEET_ITEMS_CSV_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=1599298179&single=true&output=csv";
+        const SHEET_RECORDS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=2057103645&single=true&output=csv";
+        const SHEET_DETAILS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=334837636&single=true&output=csv";
+
+        // ========== Google Apps Script 寫入網址 ==========
+        const GAS_WEB_APP_URL       = "https://script.google.com/macros/s/AKfycbyLZXMBpF4iP3t_ru1iw2CVCdDIolOe4wBCoHikNqFtPr-2up1B_ixgZWiXT--0YIuC/exec";
 
         let currentLang = 'zh';
         let indicatorData = {};
         let rawPermitRows = [];
 
+        let checklistDB = {
+            masters: [
+                { code: "CH-01", category: "施工作業", name: "模板施工營造作業檢點表" },
+                { code: "CH-03", category: "設施", name: "施工架營造作業檢點表" },
+                { code: "CH-04", category: "施工作業", name: "乙炔切割安全檢點表(動火作業)" }
+            ],
+            itemsByCode: {
+                "CH-01": [
+                    { itemId: "IT-0001", seq: "1", content: "支柱間距是否洽當。" },
+                    { itemId: "IT-0002", seq: "2", content: "支柱墊底之墊木是否穩固。" },
+                    { itemId: "IT-0009", seq: "9", content: "高空開口邊緣施工時，安全帶是否全程佩戴與確實鉤掛。" }
+                ],
+                "CH-03": [
+                    { itemId: "IT-0037", seq: "1", content: "是否指派施工架組配作業主管在現場監督指揮。" },
+                    { itemId: "IT-0043", seq: "7", content: "工作台、走道、階梯是否有物料阻礙通行。" }
+                ],
+                "CH-04": [
+                    { itemId: "IT-0057", seq: "1", content: "已事前申請動火作業許可證。" },
+                    { itemId: "IT-0061", seq: "5", content: "作業現場備有滅火器及防火毯。" },
+                    { itemId: "IT-0063", seq: "7", content: "鋼瓶直立並雙點固定牢固，禁止平放。" }
+                ]
+            }
+        };
+
+        let activeChecklistCode = "";
+        let doneMode = "today";
+        let recordsList = [];
+        let detailsList = [];
+        let gasSyncLogs = [];
+
+        function safeGetStorage(key) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function safeSetStorage(key, val) {
+            try {
+                localStorage.setItem(key, JSON.stringify(val));
+            } catch (e) {}
+        }
+
+        recordsList = safeGetStorage("chk_records_v2");
+        detailsList = safeGetStorage("chk_details_v2");
+        gasSyncLogs = safeGetStorage("chk_gas_logs_v1");
+
+        function escHtml(s) {
+            return String(s ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function formatNowTaipei() {
+            const d = new Date();
+            const p = new Intl.DateTimeFormat('zh-TW', {
+                timeZone: 'Asia/Taipei',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            }).formatToParts(d);
+            const g = t => p.find(x => x.type === t)?.value || "";
+            return `${g('year')}-${g('month')}-${g('day')} ${g('hour')}:${g('minute')}:${g('second')}`;
+        }
+
+        function renderGasSyncLogs() {
+            const box = document.getElementById('gasSyncLogList');
+            if (!box) return;
+            if (!gasSyncLogs.length) {
+                box.innerHTML = `<div style="color:#64748b;">尚未有 GAS 傳送紀錄（送出自檢表後將顯示於此）。</div>`;
+                return;
+            }
+            box.innerHTML = gasSyncLogs.slice(0, 20).map(item => `
+                <div class="gas-log-item">
+                    <div><b>[${escHtml(item.time)}]</b> ${escHtml(item.statusText)}</div>
+                    <div>單號：<b>${escHtml(item.submissionId)}</b>｜表單：${escHtml(item.checklistCode)}｜廠商：${escHtml(item.contractor)}｜題數：${escHtml(String(item.itemCount))} 題</div>
+                    <div style="color:#64748b; word-break:break-all;">端點：${escHtml(item.endpoint)}</div>
+                </div>
+            `).join("");
+        }
+
+        function appendGasSyncLog(entry) {
+            gasSyncLogs.unshift({
+                time: formatNowTaipei(),
+                endpoint: GAS_WEB_APP_URL || "(未設定)",
+                ...entry
+            });
+            gasSyncLogs = gasSyncLogs.slice(0, 30);
+            safeSetStorage("chk_gas_logs_v1", gasSyncLogs);
+            renderGasSyncLogs();
+        }
+
         const checkDateInput = document.getElementById('checkDate');
+        const nowInit = new Date();
+        const todayStr = `${nowInit.getFullYear()}-${String(nowInit.getMonth() + 1).padStart(2, '0')}-${String(nowInit.getDate()).padStart(2, '0')}`;
         if (checkDateInput) {
-            const now = new Date();
-            const yyyy = now.getFullYear();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            checkDateInput.value = `${yyyy}-${mm}-${dd}`;
+            checkDateInput.value = todayStr;
         }
 
         function switchModeTab(tabName) {
@@ -898,6 +1123,8 @@ io版
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (tabName === 'check') {
                 resizeCanvas();
+                renderDoneContractors();
+                renderGasSyncLogs();
             }
         }
 
@@ -1126,6 +1353,188 @@ io版
             output.innerText = `${scale} 級`;
         }
 
+        function populateChecklistSelect() {
+            const sel = document.getElementById('checklistSelect');
+            if (!sel) return;
+            const prev = sel.value;
+            sel.innerHTML = `<option value="">-- 請選擇自檢表 --</option>`;
+            checklistDB.masters.forEach(m => {
+                const count = (checklistDB.itemsByCode[m.code] || []).length;
+                const opt = document.createElement('option');
+                opt.value = m.code;
+                opt.textContent = `${m.code}｜${m.category ? '[' + m.category + '] ' : ''}${m.name}（${count}題）`;
+                sel.appendChild(opt);
+            });
+            if (prev && checklistDB.itemsByCode[prev]) {
+                sel.value = prev;
+            }
+        }
+
+        function renderChecklistItems(code) {
+            activeChecklistCode = code;
+            const box = document.getElementById('checklistItemsBox');
+            const hd = document.getElementById('itemsHeader');
+            if (!code) {
+                hd.innerText = "2. 安全衛生自主檢查項目（請逐題實際檢點勾選）";
+                box.innerHTML = `<div style="color:#64748b; font-size:14px; padding:16px; text-align:center;">請先從上方「自檢表選單」選擇要檢點的表單</div>`;
+                return;
+            }
+            const items = checklistDB.itemsByCode[code] || [];
+            hd.innerText = `2. 安全衛生自主檢查項目（共 ${items.length} 題，請逐題實際檢點勾選）`;
+            if (items.length === 0) {
+                box.innerHTML = `<div style="color:#b91c1c; font-size:14px; padding:16px; text-align:center;">此表單目前尚無對應檢查項目，請確認題庫 CSV</div>`;
+                return;
+            }
+            box.innerHTML = items.map((it, idx) => `
+                <div class="check-item" data-itemid="${escHtml(it.itemId)}" data-seq="${escHtml(it.seq)}" data-content="${escHtml(it.content)}" data-qname="q_${idx}">
+                    <div class="check-item-title">${it.seq ? escHtml(it.seq) + ". " : ""}${escHtml(it.content)}</div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="q_${idx}" value="合格" required /><span>✓ 合格（打V）</span></label>
+                        <label><input type="radio" name="q_${idx}" value="不合格" /><span>✕ 不合格</span></label>
+                        <label><input type="radio" name="q_${idx}" value="不適用" /><span>／ 不適用</span></label>
+                    </div>
+                    <input type="text" id="item_rem_${idx}" class="item-note-input" placeholder="單題備註（選填）" />
+                </div>
+            `).join("");
+        }
+
+        function normDateStr(s) {
+            const m = String(s || "").trim().replace(/\//g, "-").match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (!m) return "";
+            return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`;
+        }
+
+        function getWeekRange(isoDate) {
+            const d = new Date(isoDate + "T00:00:00");
+            if (isNaN(d.getTime())) return [isoDate, isoDate];
+            const diffMon = d.getDay() === 0 ? -6 : 1 - d.getDay();
+            const mon = new Date(d);
+            mon.setDate(d.getDate() + diffMon);
+            const sun = new Date(mon);
+            sun.setDate(mon.getDate() + 6);
+            const fmt = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
+            return [fmt(mon), fmt(sun)];
+        }
+
+        function setDoneMode(mode) {
+            doneMode = mode;
+            document.getElementById('b-today').classList.toggle('active', mode === 'today');
+            document.getElementById('b-week').classList.toggle('active', mode === 'week');
+            renderDoneContractors();
+        }
+
+        function renderDoneContractors() {
+            const refDate = normDateStr(document.getElementById('checkDate')?.value) || todayStr;
+            const [wStart, wEnd] = getWeekRange(refDate);
+            const matched = recordsList.filter(r => {
+                const d = normDateStr(r.checkDate);
+                if (!d || !r.contractor) return false;
+                return doneMode === 'today' ? d === refDate : (d >= wStart && d <= wEnd);
+            });
+            const map = new Map();
+            matched.forEach(r => {
+                const name = r.contractor.trim();
+                if (!map.has(name)) map.set(name, { name, count: 0, codes: new Set() });
+                map.get(name).count++;
+                if (r.checklistCode) map.get(name).codes.add(r.checklistCode);
+            });
+            const arr = Array.from(map.values());
+            document.getElementById('doneCount').innerText = doneMode === 'today'
+                ? `（${refDate} 共 ${arr.length} 家）`
+                : `（${wStart} ~ ${wEnd} 共 ${arr.length} 家）`;
+            document.getElementById('doneChips').innerHTML = arr.length
+                ? arr.map(x => `<span class="chip">✓ ${escHtml(x.name)} (${x.count}單${x.codes.size ? "・" + escHtml(Array.from(x.codes).join(",")) : ""})</span>`).join("")
+                : `<span style="font-size:12px; color:#64748b;">目前尚無檢點紀錄</span>`;
+        }
+
+        async function syncChecklistCSV(showAlert) {
+            if (!SHEET_MASTER_CSV_URL || !SHEET_ITEMS_CSV_URL) {
+                if (showAlert) alert("尚未設定題庫 CSV 網址");
+                return;
+            }
+            try {
+                const [mRes, iRes] = await Promise.all([
+                    fetch(SHEET_MASTER_CSV_URL),
+                    fetch(SHEET_ITEMS_CSV_URL)
+                ]);
+                const [mTxt, iTxt] = await Promise.all([mRes.text(), iRes.text()]);
+                const mRows = parseCSV(mTxt).slice(1).filter(r => r[0] && r[0].trim() && r[2] && r[2].trim());
+                const iRows = parseCSV(iTxt).slice(1).filter(r => r[1] && r[1].trim() && r[3] && r[3].trim());
+
+                const byCode = {};
+                iRows.forEach(r => {
+                    const code = r[1].trim();
+                    if (!byCode[code]) byCode[code] = [];
+                    byCode[code].push({
+                        itemId: (r[0] || "").trim(),
+                        seq: (r[2] || "").trim().replace(/\.0$/, ""),
+                        content: r[3].trim()
+                    });
+                });
+
+                checklistDB = {
+                    masters: mRows.map(r => ({
+                        code: r[0].trim(),
+                        category: (r[1] || "").trim(),
+                        name: r[2].trim()
+                    })),
+                    itemsByCode: byCode
+                };
+
+                populateChecklistSelect();
+                if (activeChecklistCode) {
+                    renderChecklistItems(activeChecklistCode);
+                }
+                if (showAlert) alert(`已成功同步題庫 CSV（共 ${checklistDB.masters.length} 張自檢表）`);
+            } catch (err) {
+                console.warn("Checklist CSV sync warning:", err);
+                if (showAlert) alert("題庫 CSV 讀取失敗，請確認試算表已發布至網路");
+            }
+        }
+
+        async function syncRecordsCSV(showAlert) {
+            if (!SHEET_RECORDS_CSV_URL) {
+                renderDoneContractors();
+                if (showAlert) alert("尚未設定紀錄 CSV 網址");
+                return;
+            }
+            try {
+                const rTxt = await fetch(SHEET_RECORDS_CSV_URL).then(r => r.text());
+                const rRows = parseCSV(rTxt).slice(1).filter(r => (r[0] && r[0].trim()) || (r[2] && r[2].trim()));
+                recordsList = rRows.map(r => ({
+                    submissionId: (r[0] || "").trim(),
+                    checklistCode: (r[1] || "").trim(),
+                    contractor: (r[2] || "").trim(),
+                    inspector: (r[3] || "").trim(),
+                    location: (r[4] || "").trim(),
+                    checkDate: normDateStr(r[5]),
+                    status: (r[6] || "完成").trim(),
+                    remark: (r[7] || "").trim()
+                }));
+
+                if (SHEET_DETAILS_CSV_URL) {
+                    const dTxt = await fetch(SHEET_DETAILS_CSV_URL).then(r => r.text());
+                    const dRows = parseCSV(dTxt).slice(1).filter(r => r[1] && r[1].trim());
+                    detailsList = dRows.map(r => ({
+                        detailId: (r[0] || "").trim(),
+                        submissionId: r[1].trim(),
+                        itemId: (r[2] || "").trim(),
+                        content: (r[3] || "").trim(),
+                        result: (r[4] || "").trim(),
+                        remark: (r[5] || "").trim()
+                    }));
+                }
+
+                safeSetStorage("chk_records_v2", recordsList);
+                safeSetStorage("chk_details_v2", detailsList);
+                renderDoneContractors();
+                if (showAlert) alert(`已同步紀錄 CSV（共 ${recordsList.length} 筆檢點紀錄）`);
+            } catch (err) {
+                console.warn("Records CSV sync warning:", err);
+                if (showAlert) alert("紀錄 CSV 讀取失敗，請確認試算表已發布至網路");
+            }
+        }
+
         const canvas = document.getElementById('sigCanvas');
         const ctx = canvas ? canvas.getContext('2d') : null;
         let isDrawing = false;
@@ -1186,27 +1595,69 @@ io版
             const msgEl = document.getElementById('statusMsg');
             const submitBtn = document.getElementById('submitBtn');
 
+            if (!activeChecklistCode) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '請先選擇自檢表選單。';
+                return;
+            }
+
+            const itemCards = Array.from(document.querySelectorAll('#checklistItemsBox .check-item'));
+            let hasFail = false;
+            const submissionId = "S-" + Date.now();
+            const itemResults = [];
+
+            for (let i = 0; i < itemCards.length; i++) {
+                const card = itemCards[i];
+                const checked = card.querySelector(`input[name="${card.dataset.qname}"]:checked`);
+                if (!checked) {
+                    msgEl.className = 'status-msg status-err';
+                    msgEl.innerText = `第 ${i + 1} 題尚未點選檢查結果。`;
+                    return;
+                }
+                if (checked.value === '不合格') hasFail = true;
+                itemResults.push({
+                    submissionId,
+                    checklistCode: activeChecklistCode,
+                    itemId: card.dataset.itemid,
+                    seq: card.dataset.seq,
+                    content: card.dataset.content,
+                    result: checked.value,
+                    remark: (document.getElementById(`item_rem_${i}`)?.value || "").trim()
+                });
+            }
+
             if (!hasSigned) {
                 msgEl.className = 'status-msg status-err';
                 msgEl.innerText = '請先完成手寫簽名後再送出。';
                 return;
             }
 
-            const payload = {
-                checkDate: document.getElementById('checkDate').value,
-                contractor: document.getElementById('contractor').value,
+            const recordObj = {
+                submissionId,
+                checklistCode: activeChecklistCode,
+                checkDate: normDateStr(document.getElementById('checkDate').value) || todayStr,
+                contractor: document.getElementById('contractor').value.trim(),
                 location: document.getElementById('location').value.trim(),
-                inspectorName: document.getElementById('inspectorName').value.trim(),
-                item1: document.querySelector('input[name="item1"]:checked')?.value || '',
-                item2: document.querySelector('input[name="item2"]:checked')?.value || '',
-                item3: document.querySelector('input[name="item3"]:checked')?.value || '',
-                remark: document.getElementById('remark').value.trim(),
-                signatureBase64: canvas.toDataURL('image/png')
+                inspector: document.getElementById('inspectorName').value.trim(),
+                status: hasFail ? '有不合格' : '全數合格/不適用',
+                remark: document.getElementById('remark').value.trim()
             };
+
+            recordsList.push(recordObj);
+            detailsList.push(...itemResults);
+            safeSetStorage("chk_records_v2", recordsList);
+            safeSetStorage("chk_details_v2", detailsList);
 
             if (!GAS_WEB_APP_URL) {
                 msgEl.className = 'status-msg status-err';
-                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成前端介面與簽名驗證。';
+                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成本機暫存。';
+                appendGasSyncLog({
+                    statusText: "⚠️ 未設定 GAS 網址（僅本機暫存）",
+                    submissionId,
+                    checklistCode: activeChecklistCode,
+                    contractor: recordObj.contractor,
+                    itemCount: itemResults.length
+                });
                 return;
             }
 
@@ -1220,25 +1671,62 @@ io版
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({
+                        ...recordObj,
+                        items: itemResults,
+                        signatureBase64: canvas.toDataURL('image/png')
+                    })
                 });
 
                 msgEl.className = 'status-msg status-ok';
-                msgEl.innerText = '✅ 已送出自檢表與簽名資料！請至 Google Sheet 或 Drive 確認寫入結果。';
+                msgEl.innerText = '✅ 已送出自檢表與簽名資料至 GAS！請至 Google Sheet 或 Drive 確認寫入結果。';
+                appendGasSyncLog({
+                    statusText: "✅ 已透過 GAS POST (no-cors) 送出",
+                    submissionId,
+                    checklistCode: activeChecklistCode,
+                    contractor: recordObj.contractor,
+                    itemCount: itemResults.length
+                });
                 document.getElementById('inspectForm').reset();
                 clearSignature();
-                if (checkDateInput) {
-                    const now = new Date();
-                    checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-                }
+                if (checkDateInput) checkDateInput.value = todayStr;
+                renderChecklistItems("");
+                renderDoneContractors();
             } catch (err) {
                 msgEl.className = 'status-msg status-err';
                 msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
+                appendGasSyncLog({
+                    statusText: "❌ GAS 傳送例外：" + (err && err.message ? err.message : String(err)),
+                    submissionId,
+                    checklistCode: activeChecklistCode,
+                    contractor: recordObj.contractor,
+                    itemCount: itemResults.length
+                });
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerText = '送出自檢表';
             }
         }
+
+        document.getElementById('btn-sync-checklist')?.addEventListener('click', () => syncChecklistCSV(true));
+        document.getElementById('btn-sync-records')?.addEventListener('click', () => syncRecordsCSV(true));
+        document.getElementById('b-today')?.addEventListener('click', () => setDoneMode('today'));
+        document.getElementById('b-week')?.addEventListener('click', () => setDoneMode('week'));
+        document.getElementById('checkDate')?.addEventListener('change', renderDoneContractors);
+        document.getElementById('checklistSelect')?.addEventListener('change', (e) => renderChecklistItems(e.target.value));
+        document.getElementById('btn-clear-sig')?.addEventListener('click', clearSignature);
+        document.getElementById('inspectForm')?.addEventListener('submit', submitForm);
+        document.getElementById('btn-clear-gas-logs')?.addEventListener('click', () => {
+            gasSyncLogs = [];
+            safeSetStorage("chk_gas_logs_v1", gasSyncLogs);
+            renderGasSyncLogs();
+        });
+
+        populateChecklistSelect();
+        renderDoneContractors();
+        renderGasSyncLogs();
+        syncChecklistCSV(false);
+        syncRecordsCSV(false);
     </script>
 </body>
 </html>
