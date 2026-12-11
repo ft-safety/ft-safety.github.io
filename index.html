@@ -1,3 +1,4 @@
+io版
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -32,13 +33,11 @@
             background-color: var(--bg-light);
             color: var(--text-dark);
             overflow-x: hidden;
-            padding: 8px;
-            padding-bottom: 48px;
+            padding-bottom: 40px;
         }
 
-        .wrap {
-            max-width: 1080px;
-            margin: 0 auto;
+        body {
+            padding: 8px;
         }
 
         .header-bar {
@@ -191,16 +190,12 @@
             margin-bottom: 16px;
         }
 
-        .notice-card, .section-box, .metric-card, .info-panel, .box {
+        .notice-card, .section-box, .metric-card, .info-panel {
             background: var(--card-light);
             border-radius: 12px;
             padding: 16px;
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-        }
-
-        .box, .section-box {
-            margin-bottom: 16px;
         }
 
         .notice-card.alert {
@@ -243,7 +238,11 @@
             overflow-y: auto;
         }
 
-        .section-header, .info-panel-header, .box-hd {
+        .section-box {
+            margin-bottom: 16px;
+        }
+
+        .section-header, .info-panel-header {
             font-size: 16px;
             font-weight: bold;
             color: var(--primary-blue);
@@ -251,8 +250,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
@@ -266,22 +263,22 @@
             border-radius: 10px;
         }
 
-        .table-container, .tbl-wrap {
+        .table-container {
             width: 100%;
             overflow-x: auto;
             border-radius: 8px;
             border: 1px solid var(--border-color);
         }
 
-        .custom-table, .data-table {
+        .custom-table {
             width: 100%;
-            min-width: 720px;
+            min-width: 750px;
             border-collapse: collapse;
             color: var(--text-dark);
             background-color: var(--card-light);
         }
 
-        .custom-table th, .data-table th {
+        .custom-table th {
             background-color: var(--surface-light);
             color: var(--text-muted);
             font-size: 12px;
@@ -292,23 +289,16 @@
             white-space: nowrap;
         }
 
-        .custom-table td, .data-table td {
+        .custom-table td {
             padding: 10px;
             font-size: 13px;
             border-bottom: 1px solid var(--border-color);
             text-align: center;
+            white-space: nowrap;
             color: var(--text-body);
         }
 
-        .custom-table td {
-            white-space: nowrap;
-        }
-
-        .data-table td.left, .data-table th.left {
-            text-align: left;
-        }
-
-        .custom-table tr:hover, .data-table tr:hover {
+        .custom-table tr:hover {
             background-color: #f8fafc;
         }
 
@@ -428,232 +418,114 @@
             overflow-y: auto;
         }
 
-        .btn-jump {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 10px;
-            background: var(--primary-blue);
-            color: #fff;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
+        /* 自主檢查表單樣式（亮色系） */
+        .check-container {
+            max-width: 720px;
+            margin: 0 auto;
         }
 
-        /* 分頁二內部子頁籤與表單樣式 */
-        .sub-tabs {
-            display: flex;
-            gap: 8px;
+        .form-group {
             margin-bottom: 14px;
         }
 
-        .sub-tab-btn {
-            flex: 1;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid var(--border-subtle);
-            background: var(--card-light);
-            color: var(--text-body);
+        .form-group label {
+            display: block;
             font-size: 14px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .sub-tab-btn.active {
-            background: var(--accent-sky);
-            color: #ffffff;
-            border-color: var(--accent-sky);
-        }
-
-        .sub-panel {
-            display: none;
-        }
-
-        .sub-panel.active {
-            display: block;
-        }
-
-        .row2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
-        }
-
-        .row3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-        }
-
-        .fg {
-            margin-bottom: 12px;
-        }
-
-        .fg label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 6px;
             color: var(--text-dark);
         }
 
-        .fg input, .fg select, .fg textarea {
+        .form-group input[type="text"],
+        .form-group input[type="date"],
+        .form-group select,
+        .form-group textarea {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 15px;
             background: var(--surface-light);
             color: var(--text-dark);
         }
 
-        .done-box {
-            background: var(--surface-light);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 14px;
-        }
-
-        .done-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
-        .sub-btns {
-            display: flex;
-            gap: 6px;
-        }
-
-        .sub-btn {
-            padding: 5px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border-subtle);
-            background: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .sub-btn.active {
-            background: var(--accent-sky);
-            color: #fff;
-            border-color: var(--accent-sky);
-        }
-
-        .chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            min-height: 28px;
-            align-items: center;
-        }
-
-        .chip {
-            background: #dcfce7;
-            color: #166534;
-            border: 1px solid #86efac;
-            padding: 4px 10px;
-            border-radius: 16px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-
-        .btn-sm {
-            background: #fff;
-            color: var(--primary-blue);
-            border: 1px solid #93c5fd;
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-exp {
-            background: #15803d;
-            color: #fff;
-            border: none;
-            padding: 7px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .item-card {
-            background: var(--surface-light);
+        .check-item {
             border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 10px;
+            background: var(--surface-light);
         }
 
-        .item-title {
-            font-size: 14px;
+        .check-item-title {
             font-weight: 700;
-            margin-bottom: 8px;
+            font-size: 15px;
+            margin-bottom: 4px;
             color: var(--text-dark);
         }
 
-        .radios {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 8px;
+        .check-item-std {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
         }
 
-        .radios label {
+        .radio-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .radio-group label {
             flex: 1;
             text-align: center;
             padding: 8px 4px;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            background: #fff;
-            font-size: 13px;
-            cursor: pointer;
+            background: var(--card-light);
+            color: var(--text-body);
             margin: 0;
+            cursor: pointer;
+            font-size: 14px;
         }
 
-        .radios input {
+        .radio-group input {
             display: none;
         }
 
-        .radios label:has(input[value="合格"]:checked) {
+        .radio-group input:checked + span {
+            display: block;
+            font-weight: 700;
+        }
+
+        .radio-group label:has(input[value="合格"]:checked) {
             background: #dcfce7;
             border-color: #16a34a;
             color: #166534;
-            font-weight: 700;
         }
 
-        .radios label:has(input[value="不合格"]:checked) {
+        .radio-group label:has(input[value="不合格"]:checked) {
             background: #fee2e2;
             border-color: #dc2626;
             color: #991b1b;
-            font-weight: 700;
         }
 
-        .radios label:has(input[value="不適用"]:checked) {
+        .radio-group label:has(input[value="不適用"]:checked) {
             background: #e2e8f0;
             border-color: #64748b;
             color: #1e293b;
-            font-weight: 700;
         }
 
-        .sig-box {
+        .sig-wrapper {
             border: 2px dashed #94a3b8;
             border-radius: 10px;
-            background: #fff;
+            background: #ffffff;
             position: relative;
             touch-action: none;
         }
 
-        #sigCanvas {
+        canvas {
             width: 100%;
-            height: 170px;
+            height: 180px;
             display: block;
             border-radius: 8px;
         }
@@ -668,42 +540,70 @@
             font-size: 14px;
         }
 
-        .btn-sub {
+        .sig-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 6px;
+        }
+
+        .btn-clear {
+            background: var(--surface-light);
+            color: var(--text-body);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .btn-submit {
             width: 100%;
-            padding: 13px;
+            padding: 14px;
             border: none;
             border-radius: 10px;
             background: var(--accent-sky);
             color: #fff;
-            font-size: 15px;
+            font-size: 16px;
             font-weight: 700;
             cursor: pointer;
             margin-top: 8px;
         }
 
-        .btn-sub:disabled {
+        .btn-submit:disabled {
             background: #94a3b8;
             cursor: not-allowed;
         }
 
-        .msg {
-            margin-top: 10px;
-            padding: 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            display: none;
-            text-align: center;
+        .btn-jump {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary-blue);
+            color: #fff;
+            font-size: 15px;
             font-weight: 700;
+            cursor: pointer;
         }
 
-        .msg.ok {
+        .status-msg {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .status-ok {
             display: block;
             background: #dcfce7;
             color: #166534;
             border: 1px solid #86efac;
         }
 
-        .msg.err {
+        .status-err {
             display: block;
             background: #fee2e2;
             color: #991b1b;
@@ -712,7 +612,7 @@
     </style>
 </head>
 <body>
-<div class="wrap">
+
     <div class="header-bar">
         <div class="header-left">
             <div class="header-title-row">
@@ -735,16 +635,16 @@
             </div>
 
             <div class="lang-container">
-                <button type="button" class="lang-btn active" onclick="switchLang('zh', this)">繁中</button>
-                <button type="button" class="lang-btn" onclick="switchLang('id', this)">ID</button>
-                <button type="button" class="lang-btn" onclick="switchLang('vi', this)">VI</button>
+                <button class="lang-btn active" onclick="switchLang('zh', this)">繁中</button>
+                <button class="lang-btn" onclick="switchLang('id', this)">ID</button>
+                <button class="lang-btn" onclick="switchLang('vi', this)">VI</button>
             </div>
         </div>
     </div>
 
     <div class="mode-tabs">
-        <button type="button" id="tab-btn-info" class="mode-tab-btn active" onclick="switchModeTab('info')">📊 工地即時資訊</button>
-        <button type="button" id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
+        <button id="tab-btn-info" class="mode-tab-btn active" onclick="switchModeTab('info')">📊 工地即時資訊</button>
+        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
     </div>
 
     <!-- ==================== 分頁一：工地即時資訊 ==================== -->
@@ -821,7 +721,7 @@
                     <span class="metric-badge">Beaufort Calc</span>
                 </div>
                 <div style="margin-bottom: 8px;">
-                    <input type="number" step="0.1" id="wind-speed-input" class="wind-input" placeholder="輸入測得風速 (m/s)" oninput="calculateWindScale(this.value)">
+                    <input type="number" id="wind-speed-input" class="wind-input" placeholder="輸入測得風速 (m/s)" oninput="calculateWindScale(this.value)">
                 </div>
                 <div class="wind-result" id="wind-result-box">
                     CALCULATED WIND SCALE: <span id="wind-scale-output" style="color: #d97706;">-- 級</span>
@@ -875,899 +775,470 @@
         </div>
 
         <div style="margin-top: 14px;">
-            <button type="button" class="btn-jump" onclick="switchModeTab('check')">已詳閱資訊 ➔ 前往填寫今日自檢表</button>
+            <button class="btn-jump" onclick="switchModeTab('check')">已詳閱資訊 ➔ 前往填寫今日自檢表</button>
         </div>
     </div>
 
-    <!-- ==================== 分頁二：一頁式自檢表＋簽名＆後台統計 ==================== -->
+    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
     <div id="panel-check" class="panel">
-        <div class="sub-tabs">
-            <button type="button" id="sub-btn-form" class="sub-tab-btn active" onclick="switchSubTab('form')">一頁式自檢表＋簽名</button>
-            <button type="button" id="sub-btn-admin" class="sub-tab-btn" onclick="switchSubTab('admin')">後台條列＆當月打V數匯出</button>
-        </div>
-
-        <div id="sub-panel-form" class="sub-panel active">
-            <form id="inspectForm" onsubmit="onSubmitChecklist(event)">
-                <div class="box">
-                    <div class="box-hd">
-                        <span>1. 檢查日期、廠商、自檢表選單</span>
-                        <button type="button" class="btn-sm" onclick="syncChecklistCSV(true)">🔄 同步題庫 CSV</button>
+        <div class="check-container">
+            <form id="inspectForm" onsubmit="submitForm(event)">
+                <div class="section-box">
+                    <div class="section-header"><span>基本資料（必填）</span></div>
+                    <div class="form-group">
+                        <label for="checkDate">檢查日期</label>
+                        <input type="date" id="checkDate" required />
                     </div>
-
-                    <div class="done-box">
-                        <div class="done-top">
-                            <div style="font-size:13px; font-weight:700;">
-                                已完成檢點廠商 <span id="doneCount" style="color:#1d4ed8;"></span>
-                            </div>
-                            <div class="sub-btns">
-                                <button type="button" id="b-today" class="sub-btn active" onclick="setDoneMode('today')">當日已完成</button>
-                                <button type="button" id="b-week" class="sub-btn" onclick="setDoneMode('week')">本週有檢點</button>
-                                <button type="button" class="btn-sm" onclick="syncRecordsCSV(true)">重整紀錄</button>
-                            </div>
-                        </div>
-                        <div id="doneChips" class="chips"></div>
+                    <div class="form-group">
+                        <label for="contractor">承攬廠商 / 工班</label>
+                        <select id="contractor" required>
+                            <option value="">-- 請選擇承攬商 --</option>
+                            <option value="新時代-鋼構">新時代-鋼構</option>
+                            <option value="宏達-機電">宏達-機電</option>
+                            <option value="大成-模板">大成-模板</option>
+                            <option value="永興-泥作">永興-泥作</option>
+                        </select>
                     </div>
-
-                    <div class="row2">
-                        <div class="fg">
-                            <label for="checkDate">檢查日期</label>
-                            <input type="date" id="checkDate" required onchange="renderDoneContractors()" />
-                        </div>
-                        <div class="fg">
-                            <label for="contractor">廠商（手填）</label>
-                            <input type="text" id="contractor" list="vendorList" placeholder="請輸入承攬廠商名稱" required />
-                            <datalist id="vendorList">
-                                <option value="新時代-鋼構">
-                                <option value="宏達-機電">
-                                <option value="大成-模板">
-                                <option value="永興-泥作">
-                                <option value="兆申機電">
-                            </datalist>
-                        </div>
+                    <div class="form-group">
+                        <label for="location">施工位置 / 區域</label>
+                        <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
                     </div>
-
-                    <div class="row2">
-                        <div class="fg">
-                            <label for="checklistSelect">自檢表選單</label>
-                            <select id="checklistSelect" required onchange="renderItems(this.value)">
-                                <option value="">-- 請選擇自檢表 --</option>
-                            </select>
-                        </div>
-                        <div class="fg">
-                            <label for="location">施工位置 / 區域</label>
-                            <input type="text" id="location" placeholder="例如：A棟2樓東側" required />
-                        </div>
-                    </div>
-
-                    <div class="fg">
-                        <label for="inspectorName">檢查人員姓名</label>
-                        <input type="text" id="inspectorName" placeholder="請輸入姓名" required />
+                    <div class="form-group">
+                        <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
+                        <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
                     </div>
                 </div>
 
-                <div class="box">
-                    <div class="box-hd">
-                        <span id="itemsHd">2. 自檢表內容（請逐題實際檢點勾選）</span>
+                <div class="section-box">
+                    <div class="section-header"><span>安全衛生自主檢查項目</span></div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">1. 個人防護具穿戴</div>
+                        <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
                     </div>
-                    <div id="itemsBox" style="color:#64748b; font-size:14px; padding:16px; text-align:center;">請先選擇自檢表</div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">2. 開口與高處墜落防護</div>
+                        <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">3. 移動式起重機／機具檢點</div>
+                        <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item3" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item3" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item3" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="box">
-                    <div class="box-hd"><span>3. 備註與簽名</span></div>
-                    <div class="fg">
-                        <label for="remark">整體備註（選填）</label>
-                        <textarea id="remark" rows="2" placeholder="缺失或改善說明"></textarea>
+                <div class="section-box">
+                    <div class="section-header"><span>備註與現場簽名</span></div>
+                    <div class="form-group">
+                        <label for="remark">缺失說明 / 改善備註（選填）</label>
+                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請簡述位置與改善情形"></textarea>
                     </div>
-                    <div class="fg">
-                        <label>手寫簽名（必填）</label>
-                        <div class="sig-box">
+                    <div class="form-group">
+                        <label>檢查人員簽名（必填）</label>
+                        <div class="sig-wrapper">
                             <canvas id="sigCanvas"></canvas>
-                            <div id="sigHint" class="sig-hint">請在此處簽名</div>
+                            <div id="sigHint" class="sig-hint">請在此處手寫簽名</div>
                         </div>
-                        <div style="text-align:right; margin-top:6px;">
-                            <button type="button" class="btn-sm" onclick="clearSignature()">清除簽名</button>
+                        <div class="sig-actions">
+                            <button type="button" class="btn-clear" onclick="clearSignature()">清除簽名</button>
                         </div>
                     </div>
-                    <button type="submit" id="submitBtn" class="btn-sub">送出自主檢查表</button>
-                    <div id="statusMsg" class="msg"></div>
+
+                    <button type="submit" id="submitBtn" class="btn-submit">送出自檢表</button>
+                    <div id="statusMsg" class="status-msg"></div>
                 </div>
             </form>
         </div>
-
-        <div id="sub-panel-admin" class="sub-panel">
-            <div class="box">
-                <div class="box-hd">
-                    <span>當月項目「打V數（合格）」統計</span>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button type="button" class="btn-sm" onclick="syncRecordsCSV(true)">🔄 讀取紀錄 CSV</button>
-                        <button type="button" class="btn-exp" onclick="exportCSV()">⬇️ 匯出當月打V數 CSV</button>
-                    </div>
-                </div>
-                <div class="row3">
-                    <div class="fg">
-                        <label for="mFilter">統計月份</label>
-                        <input type="month" id="mFilter" onchange="renderSummary()" />
-                    </div>
-                    <div class="fg">
-                        <label for="cFilter">自檢表篩選</label>
-                        <select id="cFilter" onchange="renderSummary()">
-                            <option value="ALL">全部自檢表</option>
-                        </select>
-                    </div>
-                    <div class="fg">
-                        <label for="vFilter">廠商篩選</label>
-                        <input type="text" id="vFilter" placeholder="輸入廠商名稱" oninput="renderSummary()" />
-                    </div>
-                </div>
-                <div id="kpiText" style="font-size:13px; font-weight:700; margin-bottom:10px; color:#334155;"></div>
-                <div class="tbl-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>表單</th>
-                                <th>項次</th>
-                                <th>編號</th>
-                                <th class="left">檢查項目內容</th>
-                                <th>打V數</th>
-                                <th>不合格</th>
-                                <th>不適用</th>
-                            </tr>
-                        </thead>
-                        <tbody id="sumBody"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div class="box">
-                <div class="box-hd"><span>填寫紀錄條列</span></div>
-                <div class="tbl-wrap">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>日期</th>
-                                <th>廠商</th>
-                                <th>自檢表</th>
-                                <th>位置</th>
-                                <th>人員</th>
-                                <th>狀況</th>
-                                <th class="left">備註</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recBody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
     </div>
-</div>
 
-<script>
-// ========== Google Sheet CSV 與 GAS 設定 ==========
-const SHEET_INDICATOR_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
-const SHEET_PERMIT_URL      = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
-const SHEET_MASTER_CSV_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=0&single=true&output=csv";
-const SHEET_ITEMS_CSV_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=1599298179&single=true&output=csv";
-const SHEET_RECORDS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=2057103645&single=true&output=csv";
-const SHEET_DETAILS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSEfyJzIax5fxikdKY_wTBpf05ku0Y_0552zn-G6eP-xABp39jSW5Yfup-R9GPlTEchj24JhvL3QD__/pub?gid=334837636&single=true&output=csv";
-const GAS_WEB_APP_URL       = ""; // 若有後端 GAS 寫入網址可填入（/exec）
-// =================================================
+    <script>
+        const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
+        const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
+        const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
+        document.getElementById('today-img').src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
 
-let DB = {
-    masters: [
-        { code: "CH-01", category: "施工作業", name: "模板施工營造作業檢點表" },
-        { code: "CH-03", category: "設施", name: "施工架營造作業檢點表" },
-        { code: "CH-04", category: "施工作業", name: "乙炔切割安全檢點表(動火作業)" }
-    ],
-    itemsByCode: {
-        "CH-01": [
-            { itemId: "IT-0001", seq: "1", content: "支柱間距是否洽當。" },
-            { itemId: "IT-0002", seq: "2", content: "支柱墊底之墊木是否穩固。" },
-            { itemId: "IT-0009", seq: "9", content: "高空開口邊緣施工時，安全帶是否全程佩戴與確實鉤掛。" }
-        ],
-        "CH-03": [
-            { itemId: "IT-0037", seq: "1", content: "是否指派施工架組配作業主管在現場監督指揮。" },
-            { itemId: "IT-0043", seq: "7", content: "工作台、走道、階梯是否有物料阻礙通行。" }
-        ],
-        "CH-04": [
-            { itemId: "IT-0057", seq: "1", content: "已事前申請動火作業許可證。" },
-            { itemId: "IT-0061", seq: "5", content: "作業現場備有滅火器及防火毯。" },
-            { itemId: "IT-0063", seq: "7", content: "鋼瓶直立並雙點固定牢固，禁止平放。" }
-        ]
-    }
-};
+        const SHEET_INDICATOR_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
+        const SHEET_PERMIT_URL    = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
+        const GAS_WEB_APP_URL     = ""; // 填入你的 Google Apps Script 網頁應用程式網址（/exec）
 
-const nowTW = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
-const pad2 = n => String(n).padStart(2, "0");
-const todayISO = `${nowTW.getFullYear()}-${pad2(nowTW.getMonth() + 1)}-${pad2(nowTW.getDate())}`;
-const thisMonthISO = `${nowTW.getFullYear()}-${pad2(nowTW.getMonth() + 1)}`;
-const twDateKey = `${nowTW.getFullYear()}${pad2(nowTW.getMonth() + 1)}${pad2(nowTW.getDate())}`;
+        let currentLang = 'zh';
+        let indicatorData = {};
+        let rawPermitRows = [];
 
-document.getElementById("today-img").src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
-document.getElementById("checkDate").value = todayISO;
-document.getElementById("mFilter").value = thisMonthISO;
+        const checkDateInput = document.getElementById('checkDate');
+        if (checkDateInput) {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            checkDateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
 
-let currentLang = "zh";
-let indicatorData = {};
-let rawPermitRows = [];
-let doneMode = "today";
-let activeCode = "";
-let records = JSON.parse(localStorage.getItem("chk_records_v2") || "[]");
-let details = JSON.parse(localStorage.getItem("chk_details_v2") || "[]");
-
-function esc(s) {
-    return String(s ?? "")
-        .replace(/&/g, "&")
-        .replace(/</g, "<")
-        .replace(/>/g, ">")
-        .replace(/"/g, """);
-}
-
-function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let col = "";
-    let inQuotes = false;
-    for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const nextCh = text[i + 1];
-        if (inQuotes) {
-            if (ch === '"') {
-                if (nextCh === '"') {
-                    col += '"';
-                    i++;
-                } else {
-                    inQuotes = false;
-                }
-            } else {
-                col += ch;
+        function switchModeTab(tabName) {
+            document.getElementById('panel-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('panel-check').classList.toggle('active', tabName === 'check');
+            document.getElementById('tab-btn-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('tab-btn-check').classList.toggle('active', tabName === 'check');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabName === 'check') {
+                resizeCanvas();
             }
-        } else {
-            if (ch === '"') {
-                inQuotes = true;
-            } else if (ch === ",") {
-                row.push(col);
-                col = "";
-            } else if (ch === "\n" || ch === "\r") {
-                if (ch === "\r" && nextCh === "\n") i++;
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let col = "";
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let nextChar = text[i + 1];
+                if (inQuotes) {
+                    if (char === '"') {
+                        if (nextChar === '"') {
+                            col += '"';
+                            i++;
+                        } else {
+                            inQuotes = false;
+                        }
+                    } else {
+                        col += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(col);
+                        col = "";
+                    } else if (char === '\n' || char === '\r') {
+                        if (char === '\r' && nextChar === '\n') {
+                            i++;
+                        }
+                        row.push(col);
+                        rows.push(row);
+                        row = [];
+                        col = "";
+                    } else {
+                        col += char;
+                    }
+                }
+            }
+            if (col.length > 0 || row.length > 0) {
                 row.push(col);
                 rows.push(row);
-                row = [];
-                col = "";
+            }
+            return rows;
+        }
+
+        fetch(SHEET_INDICATOR_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                if (rows.length > 1) {
+                    const row = rows[1];
+                    indicatorData = {
+                        updateTime: row[1] || '2026/11/11',
+                        heatIndex: row[2] || '黃色 (二級)',
+                        accessStatus: row[3] || '',
+                        safetyNoticeZh: row[5] || '東北季風增強，高處作業人員應確實配戴安全帶。',
+                        heatTipZh: row[18] || '⏳ 每工作 1 小時休息 10 分鐘',
+
+                        escapeImg: row[26] || '',
+                        officeNotice: row[27] || '',
+                        legalText: row[28] || '',
+                        windInputVal: row[29] || '',
+                        windScaleVal: row[30] || '',
+                        chemCount: row[31] || '',
+                        chemContent: row[32] || '',
+
+                        safetyNoticeId: row[19] || row[5],
+                        safetyNoticeVi: row[20] || row[5],
+                        heatTipId: row[21] || row[18],
+                        heatTipVi: row[22] || row[18],
+                        accessStatusId: row[23] || row[3],
+                        accessStatusVi: row[24] || row[3]
+                    };
+                    renderIndicators();
+                }
+            }).catch(err => console.log("Indicator fetch warning:", err));
+
+        fetch(SHEET_PERMIT_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                rawPermitRows = rows.slice(1);
+                renderPermits();
+            }).catch(err => console.log("Permit fetch warning:", err));
+
+        function switchLang(lang, btn) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderIndicators();
+            renderPermits();
+        }
+
+        function renderIndicators() {
+            document.getElementById('update-time').innerText = "系統連動更新時間：" + (indicatorData.updateTime || '');
+
+            const imgEl = document.getElementById('escape-route-img');
+            const loadingEl = document.getElementById('escape-route-loading');
+            if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== '') {
+                imgEl.src = indicatorData.escapeImg.trim();
+                imgEl.style.display = 'inline-block';
+                loadingEl.style.display = 'none';
             } else {
-                col += ch;
+                imgEl.style.display = 'none';
+                loadingEl.style.display = 'block';
+                loadingEl.innerText = '目前尚未設定逃生路線圖網址';
+            }
+
+            if (indicatorData.legalText) {
+                document.getElementById('legal-notice-content').innerText = indicatorData.legalText;
+            }
+
+            document.getElementById('content-office').innerText = indicatorData.officeNotice || '（目前無公告）';
+
+            if (indicatorData.windInputVal) {
+                document.getElementById('wind-speed-input').value = indicatorData.windInputVal;
+                calculateWindScale(indicatorData.windInputVal);
+            }
+            if (indicatorData.windScaleVal) {
+                document.getElementById('wind-scale-output').innerText = indicatorData.windScaleVal;
+            }
+
+            if (indicatorData.chemCount) {
+                document.getElementById('chem-total-count').innerText = indicatorData.chemCount;
+            }
+            document.getElementById('chem-list-content').innerText = indicatorData.chemContent || '包含自動噴漆、無收縮水泥、植筋膠、氣體鋼瓶等之清單預覽。';
+
+            const heatVal = indicatorData.heatIndex || '';
+            document.getElementById('heat-index-value').innerText = heatVal;
+            const heatBox = document.getElementById('heat-box-container');
+
+            heatBox.className = 'heat-box';
+            if (heatVal.includes("綠") || heatVal.includes("一")) {
+                heatBox.classList.add('heat-green');
+                document.getElementById('heat-index-desc').innerText = "Low Risk / 低度風險";
+            } else if (heatVal.includes("黃") || heatVal.includes("二")) {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            } else if (heatVal.includes("橘") || heatVal.includes("三")) {
+                heatBox.classList.add('heat-orange');
+                document.getElementById('heat-index-desc').innerText = "High Risk / 高度風險";
+            } else if (heatVal.includes("紅") || heatVal.includes("四")) {
+                heatBox.classList.add('heat-red');
+                document.getElementById('heat-index-desc').innerText = "Extreme Risk / 極高風險";
+            } else {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            }
+
+            if (currentLang === 'zh') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeZh;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipZh;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatus || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'id') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeId;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipId;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusId || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'vi') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeVi;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipVi;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusVi || '').replace(/\n/g, '<br>');
             }
         }
-    }
-    if (col.length > 0 || row.length > 0) {
-        row.push(col);
-        rows.push(row);
-    }
-    return rows;
-}
 
-function switchModeTab(tabName) {
-    document.getElementById("panel-info").classList.toggle("active", tabName === "info");
-    document.getElementById("panel-check").classList.toggle("active", tabName === "check");
-    document.getElementById("tab-btn-info").classList.toggle("active", tabName === "info");
-    document.getElementById("tab-btn-check").classList.toggle("active", tabName === "check");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    if (tabName === "check") {
-        resizeCanvas();
-        renderDoneContractors();
-    }
-}
+        function renderPermits() {
+            const tbody = document.getElementById("permit-table-body");
+            tbody.innerHTML = "";
 
-function switchSubTab(subName) {
-    document.getElementById("sub-panel-form").classList.toggle("active", subName === "form");
-    document.getElementById("sub-panel-admin").classList.toggle("active", subName === "admin");
-    document.getElementById("sub-btn-form").classList.toggle("active", subName === "form");
-    document.getElementById("sub-btn-admin").classList.toggle("active", subName === "admin");
-    if (subName === "form") {
-        resizeCanvas();
-        renderDoneContractors();
-    } else {
-        renderSummary();
-        renderRecords();
-    }
-}
+            let validRows = rawPermitRows.filter(r => r && (r[1] || r[2]));
+            let startOfYesterday = new Date();
+            startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+            startOfYesterday.setHours(0, 0, 0, 0);
 
-function switchLang(lang, btn) {
-    currentLang = lang;
-    document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
-    if (btn) btn.classList.add("active");
-    renderIndicators();
-    renderPermits();
-}
-
-function renderIndicators() {
-    document.getElementById("update-time").innerText = "系統連動更新時間：" + (indicatorData.updateTime || "");
-
-    const imgEl = document.getElementById("escape-route-img");
-    const loadingEl = document.getElementById("escape-route-loading");
-    if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== "") {
-        imgEl.src = indicatorData.escapeImg.trim();
-        imgEl.style.display = "inline-block";
-        loadingEl.style.display = "none";
-    } else {
-        imgEl.style.display = "none";
-        loadingEl.style.display = "block";
-        loadingEl.innerText = "目前尚未設定逃生路線圖網址";
-    }
-
-    if (indicatorData.legalText) {
-        document.getElementById("legal-notice-content").innerText = indicatorData.legalText;
-    }
-
-    document.getElementById("content-office").innerText = indicatorData.officeNotice || "（目前無公告）";
-
-    if (indicatorData.windInputVal) {
-        document.getElementById("wind-speed-input").value = indicatorData.windInputVal;
-        calculateWindScale(indicatorData.windInputVal);
-    }
-    if (indicatorData.windScaleVal) {
-        document.getElementById("wind-scale-output").innerText = indicatorData.windScaleVal;
-    }
-
-    if (indicatorData.chemCount) {
-        document.getElementById("chem-total-count").innerText = indicatorData.chemCount;
-    }
-    document.getElementById("chem-list-content").innerText = indicatorData.chemContent || "包含自動噴漆、無收縮水泥、植筋膠、氣體鋼瓶等之清單預覽。";
-
-    const heatVal = indicatorData.heatIndex || "";
-    document.getElementById("heat-index-value").innerText = heatVal;
-    const heatBox = document.getElementById("heat-box-container");
-
-    heatBox.className = "heat-box";
-    if (heatVal.includes("綠") || heatVal.includes("一")) {
-        heatBox.classList.add("heat-green");
-        document.getElementById("heat-index-desc").innerText = "Low Risk / 低度風險";
-    } else if (heatVal.includes("黃") || heatVal.includes("二")) {
-        heatBox.classList.add("heat-yellow");
-        document.getElementById("heat-index-desc").innerText = "Moderate Risk / 中度風險";
-    } else if (heatVal.includes("橘") || heatVal.includes("三")) {
-        heatBox.classList.add("heat-orange");
-        document.getElementById("heat-index-desc").innerText = "High Risk / 高度風險";
-    } else if (heatVal.includes("紅") || heatVal.includes("四")) {
-        heatBox.classList.add("heat-red");
-        document.getElementById("heat-index-desc").innerText = "Extreme Risk / 極高風險";
-    } else {
-        heatBox.classList.add("heat-yellow");
-        document.getElementById("heat-index-desc").innerText = "Moderate Risk / 中度風險";
-    }
-
-    if (currentLang === "zh") {
-        document.getElementById("content-safety").innerText = indicatorData.safetyNoticeZh || "";
-        document.getElementById("heat-index-tip").innerText = indicatorData.heatTipZh || "";
-        document.getElementById("access-equipment-status").innerHTML = esc(indicatorData.accessStatus || "").replace(/\n/g, "<br>");
-    } else if (currentLang === "id") {
-        document.getElementById("content-safety").innerText = indicatorData.safetyNoticeId || "";
-        document.getElementById("heat-index-tip").innerText = indicatorData.heatTipId || "";
-        document.getElementById("access-equipment-status").innerHTML = esc(indicatorData.accessStatusId || "").replace(/\n/g, "<br>");
-    } else if (currentLang === "vi") {
-        document.getElementById("content-safety").innerText = indicatorData.safetyNoticeVi || "";
-        document.getElementById("heat-index-tip").innerText = indicatorData.heatTipVi || "";
-        document.getElementById("access-equipment-status").innerHTML = esc(indicatorData.accessStatusVi || "").replace(/\n/g, "<br>");
-    }
-}
-
-function renderPermits() {
-    const tbody = document.getElementById("permit-table-body");
-    tbody.innerHTML = "";
-
-    const validRows = rawPermitRows.filter(r => r && (r[1] || r[2]));
-    const startOfYesterday = new Date();
-    startOfYesterday.setDate(startOfYesterday.getDate() - 1);
-    startOfYesterday.setHours(0, 0, 0, 0);
-
-    const activeRows = validRows.filter(r => {
-        const endTimeStr = (r[6] || "").trim();
-        if (!endTimeStr) return true;
-        const endDate = new Date(endTimeStr.replace(/-/g, "/"));
-        if (isNaN(endDate.getTime())) return true;
-        return endDate.getTime() >= startOfYesterday.getTime();
-    });
-
-    if (activeRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="padding:15px; color:#64748b;">目前無符合時間範圍之作業許可</td></tr>`;
-        return;
-    }
-
-    const displayRows = activeRows.slice(-6).sort((a, b) => {
-        const timeA = new Date((a[6] || 0).toString().replace(/-/g, "/")).getTime();
-        const timeB = new Date((b[6] || 0).toString().replace(/-/g, "/")).getTime();
-        return timeA - timeB;
-    });
-
-    displayRows.forEach(row => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td><b>${esc(row[1] || "")}</b></td>
-            <td>${esc(row[2] || "")}</td>
-            <td><span class="status-badge status-approved">${esc(row[3] || "核准")}</span></td>
-            <td><span class="status-badge status-done">${esc(row[4] === "未完成" ? "未完成" : (row[4] || "完成"))}</span></td>
-            <td>${esc(row[5] || "")}</td>
-            <td>${esc(row[6] || "")}</td>
-            <td><b>${esc(row[7] || "")}</b></td>
-        `;
-        tbody.appendChild(tr);
-    });
-}
-
-function calculateWindScale(val) {
-    const speed = parseFloat(val);
-    const output = document.getElementById("wind-scale-output");
-    if (isNaN(speed)) { output.innerText = "-- 級"; return; }
-    let scale = 0;
-    if (speed >= 20.8) scale = 9;
-    else if (speed >= 17.2) scale = 8;
-    else if (speed >= 13.9) scale = 7;
-    else if (speed >= 10.8) scale = 6;
-    else if (speed >= 8.0) scale = 5;
-    else if (speed >= 5.5) scale = 4;
-    else if (speed >= 3.4) scale = 3;
-    else if (speed >= 1.6) scale = 2;
-    else if (speed >= 0.3) scale = 1;
-    output.innerText = `${scale} 級`;
-}
-
-// 自主檢查表單與統計
-function initSelects() {
-    const sel = document.getElementById("checklistSelect");
-    const cFil = document.getElementById("cFilter");
-    const prevSel = sel.value;
-    const prevFil = cFil.value;
-    sel.innerHTML = `<option value="">-- 請選擇自檢表 --</option>`;
-    cFil.innerHTML = `<option value="ALL">全部自檢表</option>`;
-    DB.masters.forEach(m => {
-        const cnt = (DB.itemsByCode[m.code] || []).length;
-        sel.innerHTML += `<option value="${esc(m.code)}">${esc(m.code)}｜[${esc(m.category)}] ${esc(m.name)}（${cnt}題）</option>`;
-        cFil.innerHTML += `<option value="${esc(m.code)}">${esc(m.code)}｜${esc(m.name)}</option>`;
-    });
-    if (prevSel && DB.itemsByCode[prevSel]) sel.value = prevSel;
-    if (prevFil) cFil.value = prevFil;
-}
-
-function renderItems(code) {
-    activeCode = code;
-    const box = document.getElementById("itemsBox");
-    const hd = document.getElementById("itemsHd");
-    if (!code) {
-        hd.innerText = "2. 自檢表內容（請逐題實際檢點勾選）";
-        box.innerHTML = `<div style="color:#64748b; font-size:14px; padding:16px; text-align:center;">請先選擇自檢表</div>`;
-        return;
-    }
-    const list = DB.itemsByCode[code] || [];
-    hd.innerText = `2. 自檢表內容（共 ${list.length} 題，請逐題實際檢點勾選）`;
-    box.innerHTML = list.map((it, i) => `
-        <div class="item-card" data-id="${esc(it.itemId)}" data-seq="${esc(it.seq)}" data-content="${esc(it.content)}" data-name="q_${i}">
-            <div class="item-title">${it.seq ? esc(it.seq) + ". " : ""}${esc(it.content)}</div>
-            <div class="radios">
-                <label><input type="radio" name="q_${i}" value="合格" required>✓ 合格（打V）</label>
-                <label><input type="radio" name="q_${i}" value="不合格">✕ 不合格</label>
-                <label><input type="radio" name="q_${i}" value="不適用">／ 不適用</label>
-            </div>
-            <input type="text" id="rem_${i}" placeholder="單題備註（選填）" style="width:100%; padding:7px 10px; border:1px solid #cbd5e1; border-radius:7px; font-size:13px;">
-        </div>
-    `).join("");
-}
-
-function normDate(s) {
-    const m = String(s || "").trim().replace(/\//g, "-").match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
-    return m ? `${m[1]}-${pad2(m[2])}-${pad2(m[3])}` : "";
-}
-
-function weekBounds(iso) {
-    const d = new Date(iso + "T00:00:00");
-    if (isNaN(d)) return [iso, iso];
-    const diffMon = d.getDay() === 0 ? -6 : 1 - d.getDay();
-    const mon = new Date(d); mon.setDate(d.getDate() + diffMon);
-    const sun = new Date(mon); sun.setDate(mon.getDate() + 6);
-    const fmt = x => `${x.getFullYear()}-${pad2(x.getMonth() + 1)}-${pad2(x.getDate())}`;
-    return [fmt(mon), fmt(sun)];
-}
-
-function setDoneMode(m) {
-    doneMode = m;
-    document.getElementById("b-today").classList.toggle("active", m === "today");
-    document.getElementById("b-week").classList.toggle("active", m === "week");
-    renderDoneContractors();
-}
-
-function renderDoneContractors() {
-    const ref = normDate(document.getElementById("checkDate").value) || todayISO;
-    const [wStart, wEnd] = weekBounds(ref);
-    const list = records.filter(r => {
-        const d = normDate(r.checkDate);
-        if (!d || !r.contractor) return false;
-        return doneMode === "today" ? d === ref : (d >= wStart && d <= wEnd);
-    });
-    const map = new Map();
-    list.forEach(r => {
-        const k = r.contractor.trim();
-        if (!map.has(k)) map.set(k, { name: k, cnt: 0, codes: new Set() });
-        map.get(k).cnt++;
-        if (r.checklistCode) map.get(k).codes.add(r.checklistCode);
-    });
-    const arr = Array.from(map.values());
-    document.getElementById("doneCount").innerText = doneMode === "today"
-        ? `（${ref} 共 ${arr.length} 家）`
-        : `（${wStart}~${wEnd} 共 ${arr.length} 家）`;
-    document.getElementById("doneChips").innerHTML = arr.length
-        ? arr.map(x => `<span class="chip">✓ ${esc(x.name)} (${x.cnt}單・${esc(Array.from(x.codes).join(","))})</span>`).join("")
-        : `<span style="font-size:12px; color:#64748b;">目前尚無檢點紀錄</span>`;
-}
-
-// 簽名板
-const sigCanvas = document.getElementById("sigCanvas");
-const sigCtx = sigCanvas ? sigCanvas.getContext("2d") : null;
-let isDrawing = false;
-let hasSigned = false;
-
-function resizeCanvas() {
-    if (!sigCanvas || !sigCtx) return;
-    const rect = sigCanvas.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) return;
-    const prevData = hasSigned ? sigCanvas.toDataURL() : null;
-    sigCanvas.width = rect.width;
-    sigCanvas.height = rect.height;
-    sigCtx.lineWidth = 2.5;
-    sigCtx.lineCap = "round";
-    sigCtx.strokeStyle = "#0f172a";
-    if (prevData) {
-        const img = new Image();
-        img.onload = () => sigCtx.drawImage(img, 0, 0, sigCanvas.width, sigCanvas.height);
-        img.src = prevData;
-    }
-}
-
-function getSigPos(e) {
-    const rect = sigCanvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return { x: clientX - rect.left, y: clientY - rect.top };
-}
-
-if (sigCanvas && sigCtx) {
-    sigCanvas.addEventListener("pointerdown", e => {
-        isDrawing = true;
-        hasSigned = true;
-        document.getElementById("sigHint").style.display = "none";
-        const p = getSigPos(e);
-        sigCtx.beginPath();
-        sigCtx.moveTo(p.x, p.y);
-    });
-    sigCanvas.addEventListener("pointermove", e => {
-        if (!isDrawing) return;
-        const p = getSigPos(e);
-        sigCtx.lineTo(p.x, p.y);
-        sigCtx.stroke();
-    });
-    window.addEventListener("pointerup", () => { isDrawing = false; });
-    window.addEventListener("resize", resizeCanvas);
-}
-
-function clearSignature() {
-    if (!sigCanvas || !sigCtx) return;
-    sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
-    hasSigned = false;
-    document.getElementById("sigHint").style.display = "block";
-}
-
-async function onSubmitChecklist(e) {
-    e.preventDefault();
-    const msgEl = document.getElementById("statusMsg");
-    const submitBtn = document.getElementById("submitBtn");
-
-    if (!activeCode) {
-        msgEl.className = "msg err";
-        msgEl.innerText = "請先選擇自檢表";
-        return;
-    }
-
-    const cards = Array.from(document.querySelectorAll(".item-card"));
-    let hasFail = false;
-    const subId = "S-" + Date.now();
-    const rowDetails = [];
-
-    for (let i = 0; i < cards.length; i++) {
-        const c = cards[i];
-        const val = c.querySelector(`input[name="${c.dataset.name}"]:checked`)?.value;
-        if (!val) {
-            msgEl.className = "msg err";
-            msgEl.innerText = `第 ${i + 1} 題尚未點選`;
-            return;
-        }
-        if (val === "不合格") hasFail = true;
-        rowDetails.push({
-            submissionId: subId,
-            code: activeCode,
-            itemId: c.dataset.id,
-            seq: c.dataset.seq,
-            content: c.dataset.content,
-            result: val,
-            remark: document.getElementById("rem_" + i).value.trim()
-        });
-    }
-
-    if (!hasSigned) {
-        msgEl.className = "msg err";
-        msgEl.innerText = "請先完成手寫簽名後再送出";
-        return;
-    }
-
-    const recordObj = {
-        submissionId: subId,
-        checkDate: normDate(document.getElementById("checkDate").value) || todayISO,
-        contractor: document.getElementById("contractor").value.trim(),
-        checklistCode: activeCode,
-        location: document.getElementById("location").value.trim(),
-        inspector: document.getElementById("inspectorName").value.trim(),
-        status: hasFail ? "有不合格" : "全數合格/不適用",
-        remark: document.getElementById("remark").value.trim()
-    };
-
-    records.push(recordObj);
-    details.push(...rowDetails);
-    localStorage.setItem("chk_records_v2", JSON.stringify(records));
-    localStorage.setItem("chk_details_v2", JSON.stringify(details));
-
-    if (GAS_WEB_APP_URL) {
-        submitBtn.disabled = true;
-        submitBtn.innerText = "資料傳送中...";
-        try {
-            await fetch(GAS_WEB_APP_URL, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({
-                    ...recordObj,
-                    items: rowDetails,
-                    signatureBase64: sigCanvas.toDataURL("image/png")
-                })
+            let activeRows = validRows.filter(r => {
+                let endTimeStr = (r[6] || "").trim();
+                if (!endTimeStr) return true;
+                let endDate = new Date(endTimeStr.replace(/-/g, "/"));
+                if (isNaN(endDate.getTime())) return true;
+                return endDate.getTime() >= startOfYesterday.getTime();
             });
-        } catch (err) {
-            console.warn("GAS 傳送提醒：", err);
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.innerText = "送出自主檢查表";
-        }
-    }
 
-    msgEl.className = "msg ok";
-    msgEl.innerText = `✅ 已送出（${rowDetails.length} 題），已更新已完成廠商與打V數統計`;
-    document.getElementById("inspectForm").reset();
-    document.getElementById("checkDate").value = todayISO;
-    clearSignature();
-    renderItems("");
-    renderDoneContractors();
-}
+            if (activeRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="padding:15px; color:#64748b;">目前無符合時間範圍之作業許可</td></tr>`;
+                return;
+            }
 
-function renderRecords() {
-    document.getElementById("recBody").innerHTML = records.slice().reverse().map(r => `
-        <tr>
-            <td>${esc(r.checkDate)}</td>
-            <td><b>${esc(r.contractor)}</b></td>
-            <td>${esc(r.checklistCode)}</td>
-            <td>${esc(r.location)}</td>
-            <td>${esc(r.inspector)}</td>
-            <td>${esc(r.status)}</td>
-            <td class="left">${esc(r.remark)}</td>
-        </tr>
-    `).join("") || `<tr><td colspan="7" style="color:#64748b;">尚無紀錄</td></tr>`;
-}
-
-function getSummaryRows() {
-    const m = document.getElementById("mFilter").value;
-    const c = document.getElementById("cFilter").value;
-    const v = document.getElementById("vFilter").value.trim().toLowerCase();
-
-    const matched = records.filter(r => {
-        if (m && normDate(r.checkDate).slice(0, 7) !== m) return false;
-        if (c !== "ALL" && r.checklistCode !== c) return false;
-        if (v && !r.contractor.toLowerCase().includes(v)) return false;
-        return true;
-    });
-
-    const subCodeMap = new Map();
-    matched.forEach(r => subCodeMap.set(r.submissionId, r.checklistCode));
-
-    const map = new Map();
-    const codes = c === "ALL" ? DB.masters.map(x => x.code) : [c];
-    codes.forEach(code => {
-        (DB.itemsByCode[code] || []).forEach(it => {
-            map.set(code + "__" + it.itemId, {
-                code,
-                seq: it.seq,
-                itemId: it.itemId,
-                content: it.content,
-                vCnt: 0,
-                failCnt: 0,
-                naCnt: 0
+            let displayRows = activeRows.slice(-6);
+            displayRows.sort((a, b) => {
+                let timeA = new Date((a[6] || 0).toString().replace(/-/g, "/")).getTime();
+                let timeB = new Date((b[6] || 0).toString().replace(/-/g, "/")).getTime();
+                return timeA - timeB;
             });
-        });
-    });
 
-    let totalV = 0;
-    details.forEach(d => {
-        if (!subCodeMap.has(d.submissionId)) return;
-        const code = d.code || subCodeMap.get(d.submissionId) || "";
-        const key = code + "__" + d.itemId;
-        if (!map.has(key)) {
-            map.set(key, {
-                code,
-                seq: d.seq || "",
-                itemId: d.itemId,
-                content: d.content || "",
-                vCnt: 0,
-                failCnt: 0,
-                naCnt: 0
+            displayRows.forEach(row => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><b>${row[1] || ''}</b></td>
+                    <td>${row[2] || ''}</td>
+                    <td><span class="status-badge status-approved">${row[3] || '核准'}</span></td>
+                    <td><span class="status-badge status-done">${row[4] === '未完成' ? '未完成' : (row[4] || '完成')}</span></td>
+                    <td>${row[5] || ''}</td>
+                    <td>${row[6] || ''}</td>
+                    <td><b>${row[7] || ''}</b></td>
+                `;
+                tbody.appendChild(tr);
             });
         }
-        const st = map.get(key);
-        if (d.result === "合格" || d.result === "V" || d.result === "打V") {
-            st.vCnt++;
-            totalV++;
-        } else if (d.result === "不合格") {
-            st.failCnt++;
-        } else if (d.result === "不適用") {
-            st.naCnt++;
+
+        function calculateWindScale(val) {
+            const speed = parseFloat(val);
+            const output = document.getElementById('wind-scale-output');
+            if (isNaN(speed)) { output.innerText = "-- 級"; return; }
+            let scale = 0;
+            if (speed >= 20.8) scale = 9;
+            else if (speed >= 17.2) scale = 8;
+            else if (speed >= 13.9) scale = 7;
+            else if (speed >= 10.8) scale = 6;
+            else if (speed >= 8.0)  scale = 5;
+            else if (speed >= 5.5)  scale = 4;
+            else if (speed >= 3.4)  scale = 3;
+            else if (speed >= 1.6)  scale = 2;
+            else if (speed >= 0.3)  scale = 1;
+            output.innerText = `${scale} 級`;
         }
-    });
 
-    return { rows: Array.from(map.values()), subCnt: matched.length, totalV };
-}
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let isDrawing = false;
+        let hasSigned = false;
 
-function renderSummary() {
-    const { rows, subCnt, totalV } = getSummaryRows();
-    document.getElementById("kpiText").innerText = `符合條件檢點單：${subCnt} 筆｜累計打V數：${totalV} V`;
-    document.getElementById("sumBody").innerHTML = rows.map(r => `
-        <tr>
-            <td><b>${esc(r.code)}</b></td>
-            <td>${esc(r.seq)}</td>
-            <td>${esc(r.itemId)}</td>
-            <td class="left">${esc(r.content)}</td>
-            <td><b>${r.vCnt}</b></td>
-            <td>${r.failCnt}</td>
-            <td>${r.naCnt}</td>
-        </tr>
-    `).join("") || `<tr><td colspan="7" style="color:#64748b;">尚無統計資料</td></tr>`;
-}
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const prevData = hasSigned ? canvas.toDataURL() : null;
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+            if (prevData) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                img.src = prevData;
+            }
+        }
 
-function exportCSV() {
-    const { rows } = getSummaryRows();
-    const m = document.getElementById("mFilter").value;
-    const lines = [["月份", "表單", "項次", "編號", "檢查項目內容", "打V數", "不合格", "不適用"].join(",")];
-    rows.forEach(r => lines.push([m, r.code, r.seq, r.itemId, r.content, r.vCnt, r.failCnt, r.naCnt]
-        .map(x => `"${String(x ?? "").replace(/"/g, '""')}"`)
-        .join(",")));
-    const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `當月打V數_${m || "全部"}.csv`;
-    a.click();
-}
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
 
-async function syncChecklistCSV(alertIt) {
-    if (!SHEET_MASTER_CSV_URL || !SHEET_ITEMS_CSV_URL) {
-        if (alertIt) alert("請先填入題庫 CSV 網址");
-        return;
-    }
-    try {
-        const [mTxt, iTxt] = await Promise.all([
-            fetch(SHEET_MASTER_CSV_URL).then(r => r.text()),
-            fetch(SHEET_ITEMS_CSV_URL).then(r => r.text())
-        ]);
-        const mRows = parseCSV(mTxt).slice(1).filter(r => r[0] && r[2]);
-        const iRows = parseCSV(iTxt).slice(1).filter(r => r[1] && r[3]);
-        const byCode = {};
-        iRows.forEach(r => {
-            const c = r[1].trim();
-            byCode[c] = byCode[c] || [];
-            byCode[c].push({
-                itemId: (r[0] || "").trim(),
-                seq: (r[2] || "").trim().replace(/\.0$/, ""),
-                content: r[3].trim()
+        if (canvas && ctx) {
+            canvas.addEventListener('pointerdown', (e) => {
+                isDrawing = true;
+                hasSigned = true;
+                document.getElementById('sigHint').style.display = 'none';
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
             });
-        });
-        DB = {
-            masters: mRows.map(r => ({ code: r[0].trim(), category: (r[1] || "").trim(), name: r[2].trim() })),
-            itemsByCode: byCode
-        };
-        initSelects();
-        if (activeCode) renderItems(activeCode);
-        if (alertIt) alert(`已同步題庫 CSV（共 ${DB.masters.length} 張表單）`);
-    } catch (err) {
-        if (alertIt) alert("題庫 CSV 讀取失敗，請確認網址權限或改用協作平台預覽");
-    }
-}
-
-async function syncRecordsCSV(alertIt) {
-    if (!SHEET_RECORDS_CSV_URL) {
-        renderDoneContractors();
-        renderRecords();
-        renderSummary();
-        if (alertIt) alert("尚未填入紀錄 CSV 網址，目前顯示本機紀錄");
-        return;
-    }
-    try {
-        const rRows = parseCSV(await fetch(SHEET_RECORDS_CSV_URL).then(r => r.text())).slice(1).filter(r => r[0] || r[2]);
-        records = rRows.map(r => ({
-            submissionId: (r[0] || "").trim(),
-            checklistCode: (r[1] || "").trim(),
-            contractor: (r[2] || "").trim(),
-            inspector: (r[3] || "").trim(),
-            location: (r[4] || "").trim(),
-            checkDate: normDate(r[5]),
-            status: (r[6] || "完成").trim(),
-            remark: (r[7] || "").trim()
-        }));
-        if (SHEET_DETAILS_CSV_URL) {
-            const dRows = parseCSV(await fetch(SHEET_DETAILS_CSV_URL).then(r => r.text())).slice(1).filter(r => r[1]);
-            details = dRows.map(r => ({
-                submissionId: r[1].trim(),
-                itemId: (r[2] || "").trim(),
-                content: (r[3] || "").trim(),
-                result: (r[4] || "").trim(),
-                remark: (r[5] || "").trim()
-            }));
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            });
+            window.addEventListener('pointerup', () => { isDrawing = false; });
+            window.addEventListener('resize', resizeCanvas);
         }
-        localStorage.setItem("chk_records_v2", JSON.stringify(records));
-        localStorage.setItem("chk_details_v2", JSON.stringify(details));
-        renderDoneContractors();
-        renderRecords();
-        renderSummary();
-        if (alertIt) alert(`已同步紀錄 CSV（共 ${records.length} 筆）`);
-    } catch (err) {
-        if (alertIt) alert("紀錄 CSV 讀取失敗，請確認網址權限或改用協作平台預覽");
-    }
-}
 
-// 載入工地即時資訊與作業許可
-fetch(SHEET_INDICATOR_URL)
-    .then(res => res.text())
-    .then(text => {
-        const rows = parseCSV(text);
-        if (rows.length > 1) {
-            const row = rows[1];
-            indicatorData = {
-                updateTime: row[1] || "2026/11/11",
-                heatIndex: row[2] || "黃色 (二級)",
-                accessStatus: row[3] || "",
-                safetyNoticeZh: row[5] || "東北季風增強，高處作業人員應確實配戴安全帶。",
-                heatTipZh: row[18] || "⏳ 每工作 1 小時休息 10 分鐘",
-                escapeImg: row[26] || "",
-                officeNotice: row[27] || "",
-                legalText: row[28] || "",
-                windInputVal: row[29] || "",
-                windScaleVal: row[30] || "",
-                chemCount: row[31] || "",
-                chemContent: row[32] || "",
-                safetyNoticeId: row[19] || row[5],
-                safetyNoticeVi: row[20] || row[5],
-                heatTipId: row[21] || row[18],
-                heatTipVi: row[22] || row[18],
-                accessStatusId: row[23] || row[3],
-                accessStatusVi: row[24] || row[3]
+        function clearSignature() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
+            document.getElementById('sigHint').style.display = 'block';
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const msgEl = document.getElementById('statusMsg');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!hasSigned) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '請先完成手寫簽名後再送出。';
+                return;
+            }
+
+            const payload = {
+                checkDate: document.getElementById('checkDate').value,
+                contractor: document.getElementById('contractor').value,
+                location: document.getElementById('location').value.trim(),
+                inspectorName: document.getElementById('inspectorName').value.trim(),
+                item1: document.querySelector('input[name="item1"]:checked')?.value || '',
+                item2: document.querySelector('input[name="item2"]:checked')?.value || '',
+                item3: document.querySelector('input[name="item3"]:checked')?.value || '',
+                remark: document.getElementById('remark').value.trim(),
+                signatureBase64: canvas.toDataURL('image/png')
             };
-            renderIndicators();
+
+            if (!GAS_WEB_APP_URL) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成前端介面與簽名驗證。';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '資料傳送中...';
+            msgEl.className = 'status-msg';
+            msgEl.style.display = 'none';
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                msgEl.className = 'status-msg status-ok';
+                msgEl.innerText = '✅ 已送出自檢表與簽名資料！請至 Google Sheet 或 Drive 確認寫入結果。';
+                document.getElementById('inspectForm').reset();
+                clearSignature();
+                if (checkDateInput) {
+                    const now = new Date();
+                    checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                }
+            } catch (err) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = '送出自檢表';
+            }
         }
-    })
-    .catch(err => console.log("Indicator fetch warning:", err));
-
-fetch(SHEET_PERMIT_URL)
-    .then(res => res.text())
-    .then(text => {
-        const rows = parseCSV(text);
-        rawPermitRows = rows.slice(1);
-        renderPermits();
-    })
-    .catch(err => console.log("Permit fetch warning:", err));
-
-initSelects();
-renderDoneContractors();
-syncChecklistCSV(false);
-syncRecordsCSV(false);
-</script>
+    </script>
 </body>
 </html>
-
