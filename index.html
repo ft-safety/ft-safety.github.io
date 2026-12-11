@@ -32,7 +32,7 @@
             background-color: var(--bg-light);
             color: var(--text-dark);
             overflow-x: hidden;
-            padding-bottom: 48px;
+            padding-bottom: 40px;
         }
 
         body {
@@ -249,8 +249,6 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
@@ -421,14 +419,8 @@
 
         /* 自主檢查表單樣式（亮色系） */
         .check-container {
-            max-width: 780px;
+            max-width: 720px;
             margin: 0 auto;
-        }
-
-        .form-row-2 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
         }
 
         .form-group {
@@ -456,75 +448,36 @@
             color: var(--text-dark);
         }
 
-        .checklist-meta-banner {
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            color: #1e3a8a;
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 13px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .quick-pass-btn {
-            background: #16a34a;
-            color: #ffffff;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
         .check-item {
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
             background: var(--surface-light);
-        }
-
-        .check-item-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 8px;
         }
 
         .check-item-title {
             font-weight: 700;
             font-size: 15px;
+            margin-bottom: 4px;
             color: var(--text-dark);
-            line-height: 1.45;
         }
 
-        .check-item-id {
-            font-size: 11px;
+        .check-item-std {
+            font-size: 13px;
             color: var(--text-muted);
-            background: #e2e8f0;
-            padding: 2px 7px;
-            border-radius: 6px;
-            white-space: nowrap;
-            font-weight: 600;
+            margin-bottom: 10px;
         }
 
         .radio-group {
             display: flex;
             gap: 8px;
-            margin-bottom: 10px;
         }
 
         .radio-group label {
             flex: 1;
             text-align: center;
-            padding: 9px 4px;
+            padding: 8px 4px;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             background: var(--card-light);
@@ -559,16 +512,6 @@
             background: #e2e8f0;
             border-color: #64748b;
             color: #1e293b;
-        }
-
-        .item-remark-input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid var(--border-subtle);
-            border-radius: 8px;
-            font-size: 13px;
-            background: var(--card-light);
-            color: var(--text-dark);
         }
 
         .sig-wrapper {
@@ -650,7 +593,6 @@
             display: none;
             text-align: center;
             font-weight: 600;
-            line-height: 1.5;
         }
 
         .status-ok {
@@ -665,16 +607,6 @@
             background: #fee2e2;
             color: #991b1b;
             border: 1px solid #fca5a5;
-        }
-
-        .empty-items-box {
-            text-align: center;
-            padding: 28px 14px;
-            color: var(--text-muted);
-            background: var(--surface-light);
-            border: 1px dashed var(--border-subtle);
-            border-radius: 10px;
-            font-size: 14px;
         }
     </style>
 </head>
@@ -711,7 +643,7 @@
 
     <div class="mode-tabs">
         <button id="tab-btn-info" class="mode-tab-btn active" onclick="switchModeTab('info')">📊 工地即時資訊</button>
-        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 自主檢查表＋簽名</button>
+        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
     </div>
 
     <!-- ==================== 分頁一：工地即時資訊 ==================== -->
@@ -846,75 +778,75 @@
         </div>
     </div>
 
-    <!-- ==================== 分頁二：動態自主檢查表＋手寫簽名 ==================== -->
+    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
     <div id="panel-check" class="panel">
         <div class="check-container">
             <form id="inspectForm" onsubmit="submitForm(event)">
                 <div class="section-box">
-                    <div class="section-header">
-                        <span>1. 選擇檢查表與基本資料（必填）</span>
-                        <span class="sync-badge">已內建 CH-01 ~ CH-12 題庫</span>
-                    </div>
-
+                    <div class="section-header"><span>基本資料（必填）</span></div>
                     <div class="form-group">
-                        <label for="checklistSelect">檢查表類別與名稱</label>
-                        <select id="checklistSelect" required onchange="renderChecklistItems(this.value)">
-                            <option value="">-- 請選擇檢查表 --</option>
+                        <label for="checkDate">檢查日期</label>
+                        <input type="date" id="checkDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="contractor">承攬廠商 / 工班</label>
+                        <select id="contractor" required>
+                            <option value="">-- 請選擇承攬商 --</option>
+                            <option value="新時代-鋼構">新時代-鋼構</option>
+                            <option value="宏達-機電">宏達-機電</option>
+                            <option value="大成-模板">大成-模板</option>
+                            <option value="永興-泥作">永興-泥作</option>
                         </select>
                     </div>
-
-                    <div class="form-row-2">
-                        <div class="form-group">
-                            <label for="checkDate">檢查日期</label>
-                            <input type="date" id="checkDate" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="contractor">承攬廠商 / 工班</label>
-                            <select id="contractor" required>
-                                <option value="">-- 請選擇承攬商 --</option>
-                                <option value="新時代-鋼構">新時代-鋼構</option>
-                                <option value="宏達-機電">宏達-機電</option>
-                                <option value="大成-模板">大成-模板</option>
-                                <option value="永興-泥作">永興-泥作</option>
-                                <option value="兆申機電">兆申機電</option>
-                                <option value="其他廠商">其他廠商</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-row-2">
-                        <div class="form-group">
-                            <label for="location">施工位置 / 區域</label>
-                            <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
-                        </div>
-                        <div class="form-group">
-                            <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
-                            <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
-                        </div>
-                    </div>
-                </div>
-
-                <div class="section-box">
-                    <div class="section-header">
-                        <span>2. 自主檢查項目逐題點選</span>
-                        <span id="itemCountBadge" class="metric-badge">尚未選擇檢查表</span>
-                    </div>
-
-                    <div id="checklistMetaBanner" class="checklist-meta-banner" style="display: none;">
-                        <div id="checklistMetaText"></div>
-                        <button type="button" class="quick-pass-btn" onclick="markAllPass()">一鍵全選「合格」</button>
-                    </div>
-
-                    <div id="dynamicItemsContainer">
-                        <div class="empty-items-box">請先在上方選擇「檢查表」，系統會自動帶出該表所有檢查項目。</div>
-                    </div>
-                </div>
-
-                <div class="section-box">
-                    <div class="section-header"><span>3. 整體備註與現場簽名</span></div>
                     <div class="form-group">
-                        <label for="remark">整體缺失說明 / 改善備註（選填）</label>
-                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請補充整體缺失位置或改善對策"></textarea>
+                        <label for="location">施工位置 / 區域</label>
+                        <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
+                        <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-header"><span>安全衛生自主檢查項目</span></div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">1. 個人防護具穿戴</div>
+                        <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">2. 開口與高處墜落防護</div>
+                        <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">3. 移動式起重機／機具檢點</div>
+                        <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item3" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item3" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item3" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-header"><span>備註與現場簽名</span></div>
+                    <div class="form-group">
+                        <label for="remark">缺失說明 / 改善備註（選填）</label>
+                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請簡述位置與改善情形"></textarea>
                     </div>
                     <div class="form-group">
                         <label>檢查人員簽名（必填）</label>
@@ -927,7 +859,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" id="submitBtn" class="btn-submit">送出自主檢查表</button>
+                    <button type="submit" id="submitBtn" class="btn-submit">送出自檢表</button>
                     <div id="statusMsg" class="status-msg"></div>
                 </div>
             </form>
@@ -935,9 +867,6 @@
     </div>
 
     <script>
-        // 內建自《自動檢查表單系統.xlsx》之「表單主檔」與「表單內容設計」
-        const CHECKLIST_DB = {"masters": [{"code": "CH-01", "name": "模板施工營造作業檢點表", "category": "施工作業"}, {"code": "CH-02", "name": "鋼構組配營造作業檢點表", "category": "施工作業"}, {"code": "CH-03", "name": "施工架營造作業檢點表", "category": "設施"}, {"code": "CH-04", "name": "乙炔切割安全檢點表(動火作業)", "category": "施工作業"}, {"code": "CH-05", "name": "柴油發電機作業營造作業檢點表", "category": "機具"}, {"code": "CH-06", "name": "高壓氣體鋼瓶檢點表", "category": "施工作業"}, {"code": "CH-07", "name": "抽(排)氣風扇檢點表", "category": "設施"}, {"code": "CH-08", "name": "局限空間檢點表", "category": "施工作業"}, {"code": "CH-09", "name": "水性塗料/防水施作安全檢點表", "category": "施工作業"}, {"code": "CH-10", "name": "電焊作業安全自主檢查表", "category": "施工作業"}, {"code": "CH-11", "name": "打樁／拔樁設備之組立安全自主檢查表", "category": "施工作業"}, {"code": "CH-12", "name": "營造工地稽核檢查紀錄表", "category": "設施"}], "itemsByCode": {"CH-01": [{"itemId": "IT-0001", "code": "CH-01", "seq": "1", "content": "支柱間距是否洽當。"}, {"itemId": "IT-0002", "code": "CH-01", "seq": "2", "content": "支柱墊底之墊木是否穩固。"}, {"itemId": "IT-0003", "code": "CH-01", "seq": "3", "content": "使用木板維支柱材質時是否完整無變形。."}, {"itemId": "IT-0004", "code": "CH-01", "seq": "4", "content": "模板斜撐是否足夠。"}, {"itemId": "IT-0005", "code": "CH-01", "seq": "5", "content": "開口區「母索」固定點強度、母索長度配置與夾具鎖固是否確實。"}, {"itemId": "IT-0006", "code": "CH-01", "seq": "6", "content": "支柱間拉桿是否穩固。"}, {"itemId": "IT-0007", "code": "CH-01", "seq": "7", "content": "支柱與橫檔架設施是否穩固。"}, {"itemId": "IT-0008", "code": "CH-01", "seq": "8", "content": "模板搭接部分是否有臨時支撐。"}, {"itemId": "IT-0009", "code": "CH-01", "seq": "9", "content": "作業人員於高空開口邊緣施工時，是否落實安全帶「全程佩戴與確實鉤掛」。"}, {"itemId": "IT-0010", "code": "CH-01", "seq": "10", "content": "吊料作業與組拆模板時，下方警戒區是否嚴格管制人員進入。"}, {"itemId": "IT-0011", "code": "CH-01", "seq": "11", "content": "是否經預期強度後才拆模。"}, {"itemId": "IT-0012", "code": "CH-01", "seq": "12", "content": "拆模之臨時架是否穩固。"}, {"itemId": "IT-0013", "code": "CH-01", "seq": "13", "content": "拆模時除作業人員外是否完全撤離。"}, {"itemId": "IT-0014", "code": "CH-01", "seq": "14", "content": "拆除作業人員是否佩帶足夠之安全配備。"}, {"itemId": "IT-0015", "code": "CH-01", "seq": "15", "content": "模板拆除後是否整理（物料整齊堆放、通道暢通）。"}, {"itemId": "IT-0016", "code": "CH-01", "seq": "16", "content": "模板突出之釘子是否拔出或釘入。"}, {"itemId": "IT-0017", "code": "CH-01", "seq": "17", "content": "開口處有無裝設護蓋或圍籬（作業完成後是否即時復原）。"}], "CH-02": [{"itemId": "IT-0018", "code": "CH-02", "seq": "1", "content": "應指派鋼構組配作業主管並在現場監督指揮勞工作業。"}, {"itemId": "IT-0019", "code": "CH-02", "seq": "2", "content": "作業器具、工具、安全帽及安全帶於使用前應落實自主檢查，確保無破損。"}, {"itemId": "IT-0020", "code": "CH-02", "seq": "3", "content": "確實監督組裝或檢測人員於作業時全程配戴及正確使用安全帽與安全帶。"}, {"itemId": "IT-0021", "code": "CH-02", "seq": "4", "content": "鋼構吊運及拉索之移動應指派專責吊掛指揮手負責指揮與引導。"}, {"itemId": "IT-0022", "code": "CH-02", "seq": "5", "content": "鋼構高空作業人員應穿著防滑性佳之鞋類（如防滑膠鞋），防止滑倒。"}, {"itemId": "IT-0023", "code": "CH-02", "seq": "6", "content": "鋼構立柱間及人員動線應架設高度 1.1 公尺以上安全母索並使勞工佩掛安全帶。"}, {"itemId": "IT-0024", "code": "CH-02", "seq": "7", "content": "鋼柱吊裝作業應有安全上下設備、設置垂直母索並確實使用安全帶。"}, {"itemId": "IT-0025", "code": "CH-02", "seq": "8", "content": "鋼構立柱轉角位置應設置高度≧75㎝護欄之工作台，防止墜落。"}, {"itemId": "IT-0026", "code": "CH-02", "seq": "9", "content": "應於鋼樑之下翼緣張掛安全網，鋼承板未鋪滿前不得拆除防護。"}, {"itemId": "IT-0027", "code": "CH-02", "seq": "10", "content": "吊運鋼料應於置放前將其捆妥或繫於固定之位置，防止滑落。"}, {"itemId": "IT-0028", "code": "CH-02", "seq": "11", "content": "豎立鋼構時所使用之接頭應有防止其脫開之安全裝置，安放時由側方及交叉方向支撐。"}, {"itemId": "IT-0029", "code": "CH-02", "seq": "12", "content": "從事鋼構電銲作業之勞工，應正確佩戴焊接專用面罩、皮手套及防護衣物。"}, {"itemId": "IT-0030", "code": "CH-02", "seq": "13", "content": "電銲作業場所周邊應清除易燃物，並備妥滅火器或設置防火遮幕防止火星飛散。"}, {"itemId": "IT-0031", "code": "CH-02", "seq": "14", "content": "交流電焊機作業時，應裝設有效之「自動電擊防止裝置」，二次側電纜線絕緣良好。"}, {"itemId": "IT-0032", "code": "CH-02", "seq": "15", "content": "氧氣、乙炔氣體鋼瓶應直立固定、配備防逆火裝置，並與火源保持安全距離。"}, {"itemId": "IT-0033", "code": "CH-02", "seq": "16", "content": "橫越通道或勞工作業之電線應架高或妥善保護，防止絕緣破損感電。"}, {"itemId": "IT-0034", "code": "CH-02", "seq": "17", "content": "栓桿衝銷或鉚釘頭敲出時應有適當之方式及工具以防止其任意飛落傷人。"}, {"itemId": "IT-0035", "code": "CH-02", "seq": "18", "content": "落距超過 2 層或 7.5M 以上之鋼構建築應裝設防護網與周邊防護。"}, {"itemId": "IT-0036", "code": "CH-02", "seq": "19", "content": "起重機具應具檢查合格證照、過捲防護正常，且吊具鋼索無瑕疵、吊掛半徑內嚴禁人員進入。"}], "CH-03": [{"itemId": "IT-0037", "code": "CH-03", "seq": "1", "content": "是否指派經訓練合格之施工架組配作業主管在現場監督指揮勞工組拆作業。"}, {"itemId": "IT-0038", "code": "CH-03", "seq": "2", "content": "施工架材料於使用前是否經檢查無缺陷、破損或嚴重鏽蝕後方始發料使用。"}, {"itemId": "IT-0039", "code": "CH-03", "seq": "3", "content": "開工前是否將作業時間、範圍、順序及安全注意事項明確告知作業勞工。"}, {"itemId": "IT-0040", "code": "CH-03", "seq": "4", "content": "對組裝或拆卸作業人員之安全帽與安全帶是否落實監督確實佩戴與使用。"}, {"itemId": "IT-0041", "code": "CH-03", "seq": "5", "content": "施工架吊送作業是否指派專責吊掛手負責現場作業指揮與引導。"}, {"itemId": "IT-0042", "code": "CH-03", "seq": "6", "content": "作業人員是否穿著防滑性佳之鞋類（如防滑膠鞋），防止高空移動時滑倒。"}, {"itemId": "IT-0043", "code": "CH-03", "seq": "7", "content": "工作台、走道、階梯等處是否有堆積物料阻礙通行及影響安全作業。"}, {"itemId": "IT-0044", "code": "CH-03", "seq": "8", "content": "施工架與結構間之開口是否鋪設狹長型安全網以防止人員墜落。"}, {"itemId": "IT-0045", "code": "CH-03", "seq": "9", "content": "施工架總高度達 1.5 公尺以上時，是否設置供勞工安全上下之踏板與階梯。"}, {"itemId": "IT-0046", "code": "CH-03", "seq": "10", "content": "嚴禁於施工架作業平台上使用移動式梯子、合梯或踏發等從事高空作業。"}, {"itemId": "IT-0047", "code": "CH-03", "seq": "11", "content": "是否於施工架內側架設高 1.1M 之 6mm 鋼索安全母索，並使組拆人員一律佩掛安全帶。"}, {"itemId": "IT-0048", "code": "CH-03", "seq": "12", "content": "吊升或卸放材料、器具、工具等是否使用合格吊索、吊帶等妥善捆紮。"}, {"itemId": "IT-0049", "code": "CH-03", "seq": "13", "content": "鄰近或跨越工作走道部分是否設置斜籬或安全網，防止上方落物砸傷。"}, {"itemId": "IT-0050", "code": "CH-03", "seq": "14", "content": "是否於作業周邊設置明顯警示區，嚴禁無關人員進入組、拆作業區域。"}, {"itemId": "IT-0051", "code": "CH-03", "seq": "15", "content": "是否嚴禁放置鋼筋等重物超過施工架之設計荷載限制，避免超載倒塌。"}, {"itemId": "IT-0052", "code": "CH-03", "seq": "16", "content": "架材是否有明顯按裝不良、鬆弛、變形或損傷之狀況。"}, {"itemId": "IT-0053", "code": "CH-03", "seq": "17", "content": "施工架基腳是否有下沉、滑動之狀況，且基腳底部是否設有可調底座與墊木。"}, {"itemId": "IT-0054", "code": "CH-03", "seq": "18", "content": "外牆施工時是否有不當切除壁桿（拉桿）之情形，固定配件有無腐蝕損傷。"}, {"itemId": "IT-0055", "code": "CH-03", "seq": "19", "content": "組立時是否在垂直向以≦5.5M、水平向以≦7.5M與結構物妥實連接。（設置壁桿）。"}, {"itemId": "IT-0056", "code": "CH-03", "seq": "20", "content": "從事吊運之起重機具進場前是否完成門禁管制、檢查合格證照、過捲防護與吊鉤防滑舌片正常。"}], "CH-04": [{"itemId": "IT-0057", "code": "CH-04", "seq": "1", "content": "1.已事前申請動火作業許可證。"}, {"itemId": "IT-0058", "code": "CH-04", "seq": "2", "content": "2.搬運鋼瓶時，確實使用鋼瓶推車。"}, {"itemId": "IT-0059", "code": "CH-04", "seq": "3", "content": "3.操作人員確實配戴個人防護具（安全眼鏡/安全面罩、防火手套、防火袖套、防火圍裙…等）。"}, {"itemId": "IT-0060", "code": "CH-04", "seq": "4", "content": "4.作業區周圍及下方可燃物清除。"}, {"itemId": "IT-0061", "code": "CH-04", "seq": "5", "content": "5.作業現場備有滅火器及防火毯。"}, {"itemId": "IT-0062", "code": "CH-04", "seq": "6", "content": "6.作業區域中設置單支滅火器且在有效期限內。"}, {"itemId": "IT-0063", "code": "CH-04", "seq": "7", "content": "7.鋼瓶直立並雙點固定牢固，禁止平放。"}, {"itemId": "IT-0064", "code": "CH-04", "seq": "8", "content": "8.確實安裝回火逆止閥及防爆器。"}, {"itemId": "IT-0065", "code": "CH-04", "seq": "9", "content": "9.鋼瓶壓力錶確認後正常無損壞。"}, {"itemId": "IT-0066", "code": "CH-04", "seq": "10", "content": "10.管線無龜裂、燒焦、耗損之現象。"}, {"itemId": "IT-0067", "code": "CH-04", "seq": "11", "content": "11.連接部、開關、橡皮管是否漏氣。"}, {"itemId": "IT-0068", "code": "CH-04", "seq": "12", "content": "12.不定時漏氣檢點(利用肥皂液或是檢點器)。"}, {"itemId": "IT-0069", "code": "CH-04", "seq": "13", "content": "13.休息或工作完畢是否將開關關上。"}], "CH-05": [{"itemId": "IT-0070", "code": "CH-05", "seq": "1", "content": "1.柴油量是否足夠？油管有無破損漏油？"}, {"itemId": "IT-0071", "code": "CH-05", "seq": "2", "content": "2.機油油位是否在刻度線內？機油品質是否良好？"}, {"itemId": "IT-0072", "code": "CH-05", "seq": "3", "content": "3.散熱水箱水位是否足夠？水管有無漏水？"}, {"itemId": "IT-0073", "code": "CH-05", "seq": "4", "content": "4.電瓶電壓是否正常？接線有無鬆脫或氧化？"}, {"itemId": "IT-0074", "code": "CH-05", "seq": "5", "content": "5.空氣濾清器是否髒污？"}, {"itemId": "IT-0075", "code": "CH-05", "seq": "6", "content": "6.機身螺絲是否鬆動或有異物？"}, {"itemId": "IT-0076", "code": "CH-05", "seq": "7", "content": "7.發電機是否能順利啟動？運轉是否有異音？"}, {"itemId": "IT-0077", "code": "CH-05", "seq": "8", "content": "8.電壓、頻率是否在額定範圍內？"}, {"itemId": "IT-0078", "code": "CH-05", "seq": "9", "content": "9.發電機之外殼及金屬構造部分是否確實裝設接地線，防止漏電感電。"}, {"itemId": "IT-0079", "code": "CH-05", "seq": "10", "content": "10.發電機輸出電源端是否裝設符合規定之漏電斷路器。"}, {"itemId": "IT-0080", "code": "CH-05", "seq": "11", "content": "11.發電機放置場所是否有良好通風與排氣設施，防止廢氣（一氧化碳）滯留中毒。"}, {"itemId": "IT-0081", "code": "CH-05", "seq": "12", "content": "12.發電機周邊是否嚴禁菸火，並依規定備妥適當之滅火器。"}, {"itemId": "IT-0082", "code": "CH-05", "seq": "13", "content": "13.發電機周邊是否嚴禁菸火，並依規定備妥適當之滅火器。"}, {"itemId": "IT-0083", "code": "CH-05", "seq": "14", "content": "14.輸出電線與導線有無破損、絕緣不良或橫越通道未架高防護之情形。"}, {"itemId": "IT-0084", "code": "CH-05", "seq": "15", "content": "15.排氣管及高溫部位是否有隔熱防護或張貼高溫燙傷警示標示。"}], "CH-06": [{"itemId": "IT-0085", "code": "CH-06", "seq": "1", "content": "1.儲存場所是否設於換氣良好濕度低的地方。"}, {"itemId": "IT-0086", "code": "CH-06", "seq": "2", "content": "2.儲存場所不發生相撞、墜落或衝擊的地方。"}, {"itemId": "IT-0087", "code": "CH-06", "seq": "3", "content": "3.儲存場所附近或上風處是否有煙火。"}, {"itemId": "IT-0088", "code": "CH-06", "seq": "4", "content": "4.儲存場所是否有「嚴禁煙火」標示。"}, {"itemId": "IT-0089", "code": "CH-06", "seq": "5", "content": "5.乙炔氣瓶儲存場所之電燈為防爆型。"}, {"itemId": "IT-0090", "code": "CH-06", "seq": "6", "content": "6.是否將氧氣瓶、乙炔瓶分開存放。"}, {"itemId": "IT-0091", "code": "CH-06", "seq": "7", "content": "7.氣瓶不可曝露陽光或高熱下。"}, {"itemId": "IT-0092", "code": "CH-06", "seq": "8", "content": "8.儲存區溫度不可超過40℃。"}, {"itemId": "IT-0093", "code": "CH-06", "seq": "9", "content": "9.鋼瓶無漏氣，開關及安全閥無異狀。"}, {"itemId": "IT-0094", "code": "CH-06", "seq": "10", "content": "10.實瓶及空瓶及空瓶分開存放且直立固定。"}, {"itemId": "IT-0095", "code": "CH-06", "seq": "11", "content": "11.儲存區無放置油脂類、油布、腐蝕性藥品。"}, {"itemId": "IT-0096", "code": "CH-06", "seq": "12", "content": "12.電氣設備或電路有否備用不導電滅火設備。"}, {"itemId": "IT-0097", "code": "CH-06", "seq": "13", "content": "13.儲存區所有氣瓶之開關是否已關妥"}], "CH-07": [{"itemId": "IT-0098", "code": "CH-07", "seq": "1", "content": "1.插頭及電源線外皮無破損、龜裂或裸露現象。"}, {"itemId": "IT-0099", "code": "CH-07", "seq": "2", "content": "2.風扇機殼及葉片無破損，轉動護罩無損壞或鬆脫。"}, {"itemId": "IT-0100", "code": "CH-07", "seq": "3", "content": "3.依據現場作業特性（如局限空間、通風換氣）正確選擇抽氣或排氣模式。"}, {"itemId": "IT-0101", "code": "CH-07", "seq": "4", "content": "4.抽（排）氣口及進氣端應遠離汽柴油發動機排氣管，避免將廢氣（一氧化碳）抽入作業區。"}, {"itemId": "IT-0102", "code": "CH-07", "seq": "5", "content": "5.通電後試運轉啟動正常，運轉平穩無異常異音或劇烈振動。"}, {"itemId": "IT-0103", "code": "CH-07", "seq": "6", "content": "6.延伸風管材質完好、無破損、無嚴重扭曲或遭重壓扁塌。"}, {"itemId": "IT-0104", "code": "CH-07", "seq": "7", "content": "7.風管應確實固定、接頭緊密連接，並妥善延伸放至指定作業點。"}, {"itemId": "IT-0105", "code": "CH-07", "seq": "8", "content": "8.電源及電線接頭處應設置符合規定之漏電斷路器，防止感電災害。"}, {"itemId": "IT-0106", "code": "CH-07", "seq": "9", "content": "9.電線、開關及接頭不可浸泡在水中或潮濕積水處，防止短路。"}, {"itemId": "IT-0107", "code": "CH-07", "seq": "10", "content": "10.作業完成後確實將電源關閉，並將風管與電線收回妥善放置，維持動線暢通。"}], "CH-08": [{"itemId": "IT-0108", "code": "CH-08", "seq": "1", "content": "1.現場是否指派經訓練合格之「缺氧作業主管」於現場監督指揮作業。"}, {"itemId": "IT-0109", "code": "CH-08", "seq": "2", "content": "2.是否設有專職「現場監視人員」，且未兼任其他工作隨時監視作業狀況。"}, {"itemId": "IT-0110", "code": "CH-08", "seq": "3", "content": "3.入坑作業勞工、主管及監視人員均已接受局限空間作業安全衛生教育訓練。"}, {"itemId": "IT-0111", "code": "CH-08", "seq": "4", "content": "4.坑口明顯處是否已張貼「危害公告」與「禁止無關人員進入」警示標示。"}, {"itemId": "IT-0112", "code": "CH-08", "seq": "5", "content": "5.是否依規定填寫申請局限空間作業「進入許可」，並獲核准後始得施工。"}, {"itemId": "IT-0113", "code": "CH-08", "seq": "6", "content": "6.坑內抽水馬達、電氣設備電源是否已確實切斷並實施上鎖/掛牌（LOTO）管制。"}, {"itemId": "IT-0114", "code": "CH-08", "seq": "7", "content": "7.坑內積水/淤泥已儘可能抽乾排空，防止發生吞陷或有害氣體悶燒滋生。"}, {"itemId": "IT-0115", "code": "CH-08", "seq": "8", "content": "8.氣體測定儀器是否已校準合格、功能正常（附合格標籤），並隨時進行動態監測。"}, {"itemId": "IT-0116", "code": "CH-08", "seq": "9", "content": "9.是否已確實實施坑內氣體檢測（檢測順序：1.氧氣  2.可燃性氣體 3.毒性氣體）。"}, {"itemId": "IT-0117", "code": "CH-08", "seq": "10", "content": "10.是否設置適當通風設備（含風機與風管）並維持運轉，風管是否確實延伸至井底。"}, {"itemId": "IT-0118", "code": "CH-08", "seq": "11", "content": "11.抽排氣風扇與進氣口應遠離汽柴油發動機排氣管，避免廢氣（一氧化碳）抽入坑內。"}, {"itemId": "IT-0119", "code": "CH-08", "seq": "12", "content": "12.入坑作業人員是否佩戴安全帽、安全鞋、防護手套及防滑膠鞋。"}, {"itemId": "IT-0120", "code": "CH-08", "seq": "13", "content": "13.入坑人員是否正確佩戴符合國家標準（CNS 14253）之全身背負式安全帶及防墜器。"}, {"itemId": "IT-0121", "code": "CH-08", "seq": "14", "content": "14.坑口是否架設三腳架及機械/動力救援吊升設備（人孔上方），且救援設備隨時備便。"}, {"itemId": "IT-0122", "code": "CH-08", "seq": "15", "content": "15.是否備有救援用氣瓶（SCBA 或供氣式呼吸防護具）、急救箱及安全索等。"}, {"itemId": "IT-0123", "code": "CH-08", "seq": "16", "content": "16.對講機或坑内外是否有有效連線設備（測試通訊正常），保持與外部聯繫。"}, {"itemId": "IT-0124", "code": "CH-08", "seq": "17", "content": "17.對地面高度差 2 公尺以上開口（如人孔口四周、筏基坑口），是否設置護欄及防墜網。"}, {"itemId": "IT-0125", "code": "CH-08", "seq": "18", "content": "18.作業完成後是否確實將電源關閉、風管與電線收回，並將開口護蓋或護欄恢復原狀。"}], "CH-09": [{"itemId": "IT-0126", "code": "CH-09", "seq": "1", "content": "1.現場是否指派經訓練合格之「有機溶劑作業主管」於現場監督指揮作業。"}, {"itemId": "IT-0127", "code": "CH-09", "seq": "2", "content": "2.是否已向作業勞工實施塗料特性、施工注意事項與危害告知。"}, {"itemId": "IT-0128", "code": "CH-09", "seq": "3", "content": "3.作業人員是否確實佩戴合規之個人防護具（如橡膠手套、護目鏡、安全鞋）。"}, {"itemId": "IT-0129", "code": "CH-09", "seq": "4", "content": "4.作業人員是否正確佩戴與使用合規之防毒面具及個人防護具。"}, {"itemId": "IT-0130", "code": "CH-09", "seq": "5", "content": "5.作業區域若鄰近開口或高處（落差 ≧2M)，是否已設置安全母索、護欄或妥善鉤掛安全帶。"}, {"itemId": "IT-0131", "code": "CH-09", "seq": "6", "content": "6.移動式工作台、合梯（高度未達2M且合規）或施工架是否穩固無破損，嚴禁站在不穩固之物體上作業。"}, {"itemId": "IT-0132", "code": "CH-09", "seq": "7", "content": "7.使用電動攪拌機、噴塗機等臨時用電設備時，電源線是否無破損外露。"}, {"itemId": "IT-0133", "code": "CH-09", "seq": "8", "content": "8.臨時用電設備與插座是否確實裝設符合規定之漏電斷路器，防止感電。"}, {"itemId": "IT-0134", "code": "CH-09", "seq": "9", "content": "9.施工區域之橫越通道或工作電線是否妥善架高或保護，避免人員絆倒或電線破損。"}, {"itemId": "IT-0135", "code": "CH-09", "seq": "10", "content": "10.防水塗料施工中或剛完成時，地面濕滑處是否設置「小心滑倒」警告標示。"}, {"itemId": "IT-0136", "code": "CH-09", "seq": "11", "content": "11.塗料桶、工具與剩餘材料是否集中整齊放置於安全處所，未佔用逃生動線。"}, {"itemId": "IT-0137", "code": "CH-09", "seq": "12", "content": "12.若於室內或通風不良處作業，是否已實施氣體濃度檢測與通風。"}, {"itemId": "IT-0138", "code": "CH-09", "seq": "13", "content": "13.施工完成後之廢棄空桶、包裝袋或垃圾是否確實清理並妥善分類清除。"}, {"itemId": "IT-0139", "code": "CH-09", "seq": "14", "content": "14.作業結束後是否確實關閉電源開關、拔除插頭，並將開口護蓋或防護設施恢復原狀。"}], "CH-10": [{"itemId": "IT-0140", "code": "CH-10", "seq": "1", "content": "1.電焊機金屬外殼是否確實接地。"}, {"itemId": "IT-0141", "code": "CH-10", "seq": "2", "content": "2.交流電焊機是否裝設自動電擊防止裝置且正常作動。"}, {"itemId": "IT-0142", "code": "CH-10", "seq": "3", "content": "3.若於潮濕或導電性良好場所作業，是否確認絕緣良好並加強防感電措施。"}, {"itemId": "IT-0143", "code": "CH-10", "seq": "4", "content": "4.電焊機具與電源線路是否已落實安全標示與檢點。"}, {"itemId": "IT-0144", "code": "CH-10", "seq": "5", "content": "5.作業場所周邊是否備有滅火器或防火毯等消防防護設備。"}, {"itemId": "IT-0145", "code": "CH-10", "seq": "6", "content": "6.作業區域中設置單支滅火器且在有效期限內。"}, {"itemId": "IT-0146", "code": "CH-10", "seq": "7", "content": "7.現場之易燃物、油料等是否已徹底清除或妥善隔離。"}, {"itemId": "IT-0147", "code": "CH-10", "seq": "8", "content": "8.電焊夾（電極夾柄）是否有破損、裸露或絕緣不良情形。"}, {"itemId": "IT-0148", "code": "CH-10", "seq": "9", "content": "9.電焊機本體及二次側電纜線絕緣是否良好、無破損。"}, {"itemId": "IT-0149", "code": "CH-10", "seq": "10", "content": "10.現場是否已設置「當心觸電」、「電焊作業中、嚴禁煙火」等防護警告標示。"}, {"itemId": "IT-0150", "code": "CH-10", "seq": "11", "content": "11.作業人員是否正確使用個人防護具（如焊接專用面罩、皮手套、安全鞋）。"}, {"itemId": "IT-0151", "code": "CH-10", "seq": "12", "content": "12.室內或通風不良處作業時，是否有良好的通風換氣或排氣措施。"}, {"itemId": "IT-0152", "code": "CH-10", "seq": "13", "content": "13.作業完畢後是否確實將電源開關關閉並拔除插頭。"}], "CH-11": [{"itemId": "IT-0153", "code": "CH-11", "seq": "1", "content": "1.壓梁本體：H型鋼壓梁本體無顯著變形、龜裂、局部挫屈或銲接處裂開。"}, {"itemId": "IT-0154", "code": "CH-11", "seq": "2", "content": "2.支撐墊料：壓梁下方枕木、鋼板等墊料平整穩固，無滑移或傾斜風險。"}, {"itemId": "IT-0155", "code": "CH-11", "seq": "3", "content": "3.夾具與螺栓：夾持鋼軌或PC樁之夾具、高強螺栓確實鎖緊，無滑牙或鬆退。"}, {"itemId": "IT-0156", "code": "CH-11", "seq": "4", "content": "4.反力座定位：反力座與周邊地盤或結構物接觸面密實，施力時無陷落之虞。"}, {"itemId": "IT-0157", "code": "CH-11", "seq": "5", "content": "5.油壓缸與管路：千斤頂本體、高壓油管接頭無滲漏油現象。"}, {"itemId": "IT-0158", "code": "CH-11", "seq": "6", "content": "6.壓力表功能：壓力表運作正常，無卡針，且明確標示最大安全荷重線。"}, {"itemId": "IT-0159", "code": "CH-11", "seq": "7", "content": "7.行程極限：千斤頂上升行程留有安全裕度，嚴禁超越限位點。"}, {"itemId": "IT-0160", "code": "CH-11", "seq": "8", "content": "8.控制閥操作：起升、降落及洩壓控制閥靈敏，無卡死或洩漏。"}, {"itemId": "IT-0161", "code": "CH-11", "seq": "9", "content": "9.鋼索耗損度：鋼索一節距內斷絲數未超過10%、直徑減少未達公稱直徑7%、無扭結。"}, {"itemId": "IT-0162", "code": "CH-11", "seq": "10", "content": "10.鉤環(卸克)連結：連結用卸克螺栓完全鎖入，無變形、無磨損，嚴禁用鋼筋替代。"}, {"itemId": "IT-0163", "code": "CH-11", "seq": "11", "content": "11.防滑舌片：現場配合之吊鈎均具備功能正常之防滑舌片（安全瓣）。"}, {"itemId": "IT-0164", "code": "CH-11", "seq": "12", "content": "12.人員管制區：壓梁正上方及基樁周邊已設置警戒線，加壓拔除時嚴禁人員進入。"}], "CH-12": [{"itemId": "IT-0165", "code": "CH-12", "seq": "1", "content": "1.人員進入工地是否佩戴安全帽。"}, {"itemId": "IT-0166", "code": "CH-12", "seq": "2", "content": "2.注意、警告及指示等安全標誌設置。"}, {"itemId": "IT-0167", "code": "CH-12", "seq": "3", "content": "3.大門、安全圍籬設置及維護。"}, {"itemId": "IT-0168", "code": "CH-12", "seq": "4", "content": "4.通道及作業區域無雜物、鐵釘清除、收工整頓"}, {"itemId": "IT-0169", "code": "CH-12", "seq": "5", "content": "5.人員進場前完成工地危害告知教育訓練。"}, {"itemId": "IT-0170", "code": "CH-12", "seq": "6", "content": "6.工作區域或夜間照明設備是否足夠，滅火器設置及維護。"}, {"itemId": "IT-0171", "code": "CH-12", "seq": "7", "content": "7.積水即時處理（導水、止水設施）運土方車輛有無汙染地面。"}, {"itemId": "IT-0172", "code": "CH-12", "seq": "8", "content": "8..清除地上及通道牆面之鐵釘及雜物。"}, {"itemId": "IT-0173", "code": "CH-12", "seq": "9", "content": "9..開挖區域墜落防止設施及上下設備。"}, {"itemId": "IT-0174", "code": "CH-12", "seq": "10", "content": "10.地面、牆面（電梯間）開口墜落防止設施。"}, {"itemId": "IT-0175", "code": "CH-12", "seq": "11", "content": "11.樓梯開口臨時防護設置情形。"}, {"itemId": "IT-0176", "code": "CH-12", "seq": "12", "content": "12.高架作業人員是否使用安全帶。"}, {"itemId": "IT-0177", "code": "CH-12", "seq": "13", "content": "13.安全網設置及維護。"}, {"itemId": "IT-0178", "code": "CH-12", "seq": "14", "content": "14.吊裝口設置護欄。"}, {"itemId": "IT-0179", "code": "CH-12", "seq": "15", "content": "15.高壓電氣設備安全防護及警告標語"}, {"itemId": "IT-0180", "code": "CH-12", "seq": "16", "content": "16.電線絕緣狀況：電線無破損、無泡水、無裸接，線路有無妥善架高或保護。"}, {"itemId": "IT-0181", "code": "CH-12", "seq": "17", "content": "17.漏電斷路器：總分電盤及移動式用電設備是否確實安裝且正常作動。"}, {"itemId": "IT-0182", "code": "CH-12", "seq": "18", "content": "18.配電箱及用電設備是否接地。"}, {"itemId": "IT-0183", "code": "CH-12", "seq": "19", "content": "19.電焊機外殼接地：電焊機金屬本體外殼是否確實實施接地。"}, {"itemId": "IT-0184", "code": "CH-12", "seq": "20", "content": "20.自動電擊防止裝置：交流電焊機是否裝設有效之自動電擊防止裝置且作動正常。"}, {"itemId": "IT-0185", "code": "CH-12", "seq": "21", "content": "21.電焊夾與電纜絕緣：電焊鉗（夾柄）絕緣良好無破損裸露，二次側電纜線無劣化。"}, {"itemId": "IT-0186", "code": "CH-12", "seq": "22", "content": "22.焊接四周之防護具備滅火器"}, {"itemId": "IT-0187", "code": "CH-12", "seq": "23", "content": "23.電器使用是否正常，有無裸接"}, {"itemId": "IT-0188", "code": "CH-12", "seq": "24", "content": "24.鄰近高壓電線裝設絕緣警示膠套"}, {"itemId": "IT-0189", "code": "CH-12", "seq": "25", "content": "25.施工架架材之損傷、安裝狀況"}, {"itemId": "IT-0190", "code": "CH-12", "seq": "26", "content": "26.施工架是否使用制式插銷"}, {"itemId": "IT-0191", "code": "CH-12", "seq": "27", "content": "27.是否裝設中欄杆及安全母索"}, {"itemId": "IT-0192", "code": "CH-12", "seq": "28", "content": "28.防止向外傾倒措施（挽架）基腳是否下沉"}, {"itemId": "IT-0193", "code": "CH-12", "seq": "29", "content": "29.是否設置上下設備"}, {"itemId": "IT-0194", "code": "CH-12", "seq": "30", "content": "30.防墜網或延伸架板是否保持功能"}, {"itemId": "IT-0195", "code": "CH-12", "seq": "31", "content": "31.氧氣乙炔搬運是否使用專用推車"}, {"itemId": "IT-0196", "code": "CH-12", "seq": "32", "content": "32.鋼瓶豎立固定：氧氣、乙炔等氣體鋼瓶是否確實直立固定於通風處，設有防傾倒措施。"}, {"itemId": "IT-0197", "code": "CH-12", "seq": "33", "content": "33.易燃物清除隔離：焊接/切割半徑周邊及下方之易燃物、油料是否徹底清除或以防火毯隔離。"}, {"itemId": "IT-0198", "code": "CH-12", "seq": "34", "content": "34.焊切專屬防護具：從事焊接與切割作業人員是否正確佩戴安全護具。"}, {"itemId": "IT-0199", "code": "CH-12", "seq": "35", "content": "35.澆築作業前檢查模板支撐（插銷）固定情況"}, {"itemId": "IT-0200", "code": "CH-12", "seq": "36", "content": "36.模板支撐之垂直撐妥及斜向固定情形"}, {"itemId": "IT-0201", "code": "CH-12", "seq": "37", "content": "37.模板支撐系統（排架、斜撐、繫條）依計畫書確實組立且無變形"}, {"itemId": "IT-0202", "code": "CH-12", "seq": "38", "content": "38.物料堆放於穩固平坦處，高不超過1.8m且距離開口2m以上"}, {"itemId": "IT-0203", "code": "CH-12", "seq": "39", "content": "39.袋裝材料堆放高度不超過10層"}, {"itemId": "IT-0204", "code": "CH-12", "seq": "40", "content": "40.起重機械或施工電梯合格證"}, {"itemId": "IT-0205", "code": "CH-12", "seq": "41", "content": "41.起重機操作人員及吊掛人員合格證照"}, {"itemId": "IT-0206", "code": "CH-12", "seq": "42", "content": "42.移動式起重機支撐腳是否全伸出腳架設置墊木"}, {"itemId": "IT-0207", "code": "CH-12", "seq": "43", "content": "43.起重機鋼索狀況是否正常"}, {"itemId": "IT-0208", "code": "CH-12", "seq": "44", "content": "44.起重機鋼索過卷預防裝置及吊鉤防滑舌片"}, {"itemId": "IT-0209", "code": "CH-12", "seq": "45", "content": "45.吊掛區域是否確管並保持淨空"}, {"itemId": "IT-0210", "code": "CH-12", "seq": "46", "content": "46.吊舉物下方禁止人員進出"}, {"itemId": "IT-0211", "code": "CH-12", "seq": "47", "content": "47.滅火器有效日期及適用型式與數量"}, {"itemId": "IT-0212", "code": "CH-12", "seq": "48", "content": "48.是否設有急救箱"}]}};
-
         const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
         const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
         const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
@@ -950,7 +879,6 @@
         let currentLang = 'zh';
         let indicatorData = {};
         let rawPermitRows = [];
-        let activeChecklistCode = "";
 
         const checkDateInput = document.getElementById('checkDate');
         if (checkDateInput) {
@@ -959,91 +887,6 @@
             const mm = String(now.getMonth() + 1).padStart(2, '0');
             const dd = String(now.getDate()).padStart(2, '0');
             checkDateInput.value = `${yyyy}-${mm}-${dd}`;
-        }
-
-        function initChecklistDropdown() {
-            const selectEl = document.getElementById('checklistSelect');
-            if (!selectEl || !CHECKLIST_DB || !Array.isArray(CHECKLIST_DB.masters)) return;
-
-            CHECKLIST_DB.masters.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m.code;
-                const count = (CHECKLIST_DB.itemsByCode[m.code] || []).length;
-                opt.textContent = `${m.code}｜[${m.category}] ${m.name.trim()}（${count} 題）`;
-                selectEl.appendChild(opt);
-            });
-        }
-
-        function renderChecklistItems(code) {
-            activeChecklistCode = code || "";
-            const container = document.getElementById('dynamicItemsContainer');
-            const badgeEl = document.getElementById('itemCountBadge');
-            const bannerEl = document.getElementById('checklistMetaBanner');
-            const bannerTextEl = document.getElementById('checklistMetaText');
-
-            if (!code) {
-                badgeEl.innerText = "尚未選擇檢查表";
-                bannerEl.style.display = "none";
-                container.innerHTML = `<div class="empty-items-box">請先在上方選擇「檢查表」，系統會自動帶出該表所有檢查項目。</div>`;
-                return;
-            }
-
-            const master = (CHECKLIST_DB.masters || []).find(m => m.code === code);
-            const items = CHECKLIST_DB.itemsByCode[code] || [];
-
-            badgeEl.innerText = `共 ${items.length} 項題目`;
-            bannerEl.style.display = "flex";
-            bannerTextEl.innerHTML = `<strong>${code}｜${master ? master.name.trim() : ''}</strong>（類別：${master ? master.category : ''}）`;
-
-            if (items.length === 0) {
-                container.innerHTML = `<div class="empty-items-box">此檢查表目前尚無題目資料。</div>`;
-                return;
-            }
-
-            container.innerHTML = "";
-            items.forEach((item, idx) => {
-                const fieldName = `q_${item.itemId}_${idx}`;
-                const remarkId = `rem_${item.itemId}_${idx}`;
-                const card = document.createElement('div');
-                card.className = 'check-item';
-                card.dataset.itemId = item.itemId;
-                card.dataset.seq = item.seq;
-                card.dataset.content = item.content;
-                card.dataset.fieldName = fieldName;
-                card.dataset.remarkId = remarkId;
-
-                card.innerHTML = `
-                    <div class="check-item-header">
-                        <div class="check-item-title">${item.seq ? item.seq + '. ' : ''}${escapeHtml(item.content)}</div>
-                        <span class="check-item-id">${escapeHtml(item.itemId)}</span>
-                    </div>
-                    <div class="radio-group">
-                        <label><input type="radio" name="${fieldName}" value="合格" required /><span>○ 合格</span></label>
-                        <label><input type="radio" name="${fieldName}" value="不合格" /><span>✕ 不合格</span></label>
-                        <label><input type="radio" name="${fieldName}" value="不適用" /><span>／ 不適用</span></label>
-                    </div>
-                    <input type="text" id="${remarkId}" class="item-remark-input" placeholder="本題備註 / 缺失說明（選填）" />
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function markAllPass() {
-            const cards = document.querySelectorAll('#dynamicItemsContainer .check-item');
-            if (!cards.length) return;
-            cards.forEach(card => {
-                const fieldName = card.dataset.fieldName;
-                const passRadio = card.querySelector(`input[name="${fieldName}"][value="合格"]`);
-                if (passRadio) passRadio.checked = true;
-            });
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
         }
 
         function switchModeTab(tabName) {
@@ -1082,10 +925,8 @@
                     } else if (char === ',') {
                         row.push(col);
                         col = "";
-                    } else if (char === '
-' || char === '') {
-                        if (char === '' && nextChar === '
-') {
+                    } else if (char === '\n' || char === '\r') {
+                        if (char === '\r' && nextChar === '\n') {
                             i++;
                         }
                         row.push(col);
@@ -1344,62 +1185,27 @@
             const msgEl = document.getElementById('statusMsg');
             const submitBtn = document.getElementById('submitBtn');
 
-            if (!activeChecklistCode) {
-                msgEl.className = 'status-msg status-err';
-                msgEl.innerText = '請先選擇「檢查表」後再填寫與送出。';
-                return;
-            }
-
-            const cards = document.querySelectorAll('#dynamicItemsContainer .check-item');
-            const details = [];
-            let hasFail = false;
-
-            for (const card of cards) {
-                const fieldName = card.dataset.fieldName;
-                const remarkId = card.dataset.remarkId;
-                const selectedVal = card.querySelector(`input[name="${fieldName}"]:checked`)?.value || '';
-                const itemRemark = document.getElementById(remarkId)?.value.trim() || '';
-
-                if (!selectedVal) {
-                    msgEl.className = 'status-msg status-err';
-                    msgEl.innerText = `尚有題目未作答（${card.dataset.seq || ''} ${card.dataset.content}），請逐題點選合格/不合格/不適用。`;
-                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    return;
-                }
-                if (selectedVal === '不合格') hasFail = true;
-
-                details.push({
-                    itemId: card.dataset.itemId,
-                    seq: card.dataset.seq,
-                    content: card.dataset.content,
-                    result: selectedVal,
-                    remark: itemRemark
-                });
-            }
-
             if (!hasSigned) {
                 msgEl.className = 'status-msg status-err';
                 msgEl.innerText = '請先完成手寫簽名後再送出。';
                 return;
             }
 
-            const master = (CHECKLIST_DB.masters || []).find(m => m.code === activeChecklistCode);
             const payload = {
-                checklistCode: activeChecklistCode,
-                checklistName: master ? master.name.trim() : '',
                 checkDate: document.getElementById('checkDate').value,
                 contractor: document.getElementById('contractor').value,
                 location: document.getElementById('location').value.trim(),
                 inspectorName: document.getElementById('inspectorName').value.trim(),
-                statusSummary: hasFail ? '有不合格項目' : '全數合格/不適用',
+                item1: document.querySelector('input[name="item1"]:checked')?.value || '',
+                item2: document.querySelector('input[name="item2"]:checked')?.value || '',
+                item3: document.querySelector('input[name="item3"]:checked')?.value || '',
                 remark: document.getElementById('remark').value.trim(),
-                details: details,
                 signatureBase64: canvas.toDataURL('image/png')
             };
 
             if (!GAS_WEB_APP_URL) {
                 msgEl.className = 'status-msg status-err';
-                msgEl.innerText = `已驗證 ${details.length} 題作答與簽名（${payload.checklistCode}｜${payload.statusSummary}）。尚未填入 GAS_WEB_APP_URL，填入後即可寫入 Google Sheet 與 Drive。`;
+                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成前端介面與簽名驗證。';
                 return;
             }
 
@@ -1417,10 +1223,9 @@
                 });
 
                 msgEl.className = 'status-msg status-ok';
-                msgEl.innerText = `✅ 已送出 ${payload.checklistCode} 自主檢查表（共 ${details.length} 題）與簽名！`;
+                msgEl.innerText = '✅ 已送出自檢表與簽名資料！請至 Google Sheet 或 Drive 確認寫入結果。';
                 document.getElementById('inspectForm').reset();
                 clearSignature();
-                renderChecklistItems("");
                 if (checkDateInput) {
                     const now = new Date();
                     checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -1430,11 +1235,9 @@
                 msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerText = '送出自主檢查表';
+                submitBtn.innerText = '送出自檢表';
             }
         }
-
-        initChecklistDropdown();
     </script>
 </body>
 </html>
