@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+with open("checklist_data.json", "r", encoding="utf-8") as f:
+    data_json = f.read()
+
+html_template = r'''<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
@@ -32,7 +35,7 @@
             background-color: var(--bg-light);
             color: var(--text-dark);
             overflow-x: hidden;
-            padding-bottom: 40px;
+            padding-bottom: 48px;
         }
 
         body {
@@ -249,6 +252,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
@@ -419,8 +424,14 @@
 
         /* 自主檢查表單樣式（亮色系） */
         .check-container {
-            max-width: 720px;
+            max-width: 780px;
             margin: 0 auto;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
         }
 
         .form-group {
@@ -448,36 +459,75 @@
             color: var(--text-dark);
         }
 
+        .checklist-meta-banner {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-pass-btn {
+            background: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         .check-item {
             border: 1px solid var(--border-color);
             border-radius: 10px;
-            padding: 12px;
-            margin-bottom: 10px;
+            padding: 14px;
+            margin-bottom: 12px;
             background: var(--surface-light);
+        }
+
+        .check-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 8px;
         }
 
         .check-item-title {
             font-weight: 700;
             font-size: 15px;
-            margin-bottom: 4px;
             color: var(--text-dark);
+            line-height: 1.45;
         }
 
-        .check-item-std {
-            font-size: 13px;
+        .check-item-id {
+            font-size: 11px;
             color: var(--text-muted);
-            margin-bottom: 10px;
+            background: #e2e8f0;
+            padding: 2px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-weight: 600;
         }
 
         .radio-group {
             display: flex;
             gap: 8px;
+            margin-bottom: 10px;
         }
 
         .radio-group label {
             flex: 1;
             text-align: center;
-            padding: 8px 4px;
+            padding: 9px 4px;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             background: var(--card-light);
@@ -512,6 +562,16 @@
             background: #e2e8f0;
             border-color: #64748b;
             color: #1e293b;
+        }
+
+        .item-remark-input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            font-size: 13px;
+            background: var(--card-light);
+            color: var(--text-dark);
         }
 
         .sig-wrapper {
@@ -593,6 +653,7 @@
             display: none;
             text-align: center;
             font-weight: 600;
+            line-height: 1.5;
         }
 
         .status-ok {
@@ -607,6 +668,16 @@
             background: #fee2e2;
             color: #991b1b;
             border: 1px solid #fca5a5;
+        }
+
+        .empty-items-box {
+            text-align: center;
+            padding: 28px 14px;
+            color: var(--text-muted);
+            background: var(--surface-light);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 10px;
+            font-size: 14px;
         }
     </style>
 </head>
@@ -643,7 +714,7 @@
 
     <div class="mode-tabs">
         <button id="tab-btn-info" class="mode-tab-btn active" onclick="switchModeTab('info')">📊 工地即時資訊</button>
-        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 每日自檢表＋簽名</button>
+        <button id="tab-btn-check" class="mode-tab-btn" onclick="switchModeTab('check')">📝 自主檢查表＋簽名</button>
     </div>
 
     <!-- ==================== 分頁一：工地即時資訊 ==================== -->
@@ -778,77 +849,75 @@
         </div>
     </div>
 
-    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
+    <!-- ==================== 分頁二：動態自主檢查表＋手寫簽名 ==================== -->
     <div id="panel-check" class="panel">
         <div class="check-container">
             <form id="inspectForm" onsubmit="submitForm(event)">
                 <div class="section-box">
-                    <div class="section-header"><span>基本資料（必填）</span></div>
-                    <div class="form-group">
-                        <label for="checkDate">檢查日期</label>
-                        <input type="date" id="checkDate" required />
+                    <div class="section-header">
+                        <span>1. 選擇檢查表與基本資料（必填）</span>
+                        <span class="sync-badge">已內建 CH-01 ~ CH-12 題庫</span>
                     </div>
+
                     <div class="form-group">
-                        <label for="contractor">承攬廠商 / 工班</label>
-                        <select id="contractor" required>
-                            <option value="">-- 請選擇承攬商 --</option>
-                            <option value="新時代-鋼構">新時代-鋼構</option>
-                            <option value="宏達-機電">宏達-機電</option>
-                            <option value="大成-模板">大成-模板</option>
-                            <option value="永興-泥作">永興-泥作</option>
+                        <label for="checklistSelect">檢查表類別與名稱</label>
+                        <select id="checklistSelect" required onchange="renderChecklistItems(this.value)">
+                            <option value="">-- 請選擇檢查表 --</option>
                         </select>
                     </div>
-                    <div class="form-group">
-                        <label for="location">施工位置 / 區域</label>
-                        <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="checkDate">檢查日期</label>
+                            <input type="date" id="checkDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="contractor">承攬廠商 / 工班</label>
+                            <select id="contractor" required>
+                                <option value="">-- 請選擇承攬商 --</option>
+                                <option value="新時代-鋼構">新時代-鋼構</option>
+                                <option value="宏達-機電">宏達-機電</option>
+                                <option value="大成-模板">大成-模板</option>
+                                <option value="永興-泥作">永興-泥作</option>
+                                <option value="兆申機電">兆申機電</option>
+                                <option value="其他廠商">其他廠商</option>
+                            </select>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
-                        <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="location">施工位置 / 區域</label>
+                            <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
+                            <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
+                        </div>
                     </div>
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header"><span>安全衛生自主檢查項目</span></div>
-
-                    <div class="check-item">
-                        <div class="check-item-title">1. 個人防護具穿戴</div>
-                        <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
+                    <div class="section-header">
+                        <span>2. 自主檢查項目逐題點選</span>
+                        <span id="itemCountBadge" class="metric-badge">尚未選擇檢查表</span>
                     </div>
 
-                    <div class="check-item">
-                        <div class="check-item-title">2. 開口與高處墜落防護</div>
-                        <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
+                    <div id="checklistMetaBanner" class="checklist-meta-banner" style="display: none;">
+                        <div id="checklistMetaText"></div>
+                        <button type="button" class="quick-pass-btn" onclick="markAllPass()">一鍵全選「合格」</button>
                     </div>
 
-                    <div class="check-item">
-                        <div class="check-item-title">3. 移動式起重機／機具檢點</div>
-                        <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
-                        <div class="radio-group">
-                            <label><input type="radio" name="item3" value="合格" required /><span>○ 合格</span></label>
-                            <label><input type="radio" name="item3" value="不合格" /><span>✕ 不合格</span></label>
-                            <label><input type="radio" name="item3" value="不適用" /><span>／ 不適用</span></label>
-                        </div>
+                    <div id="dynamicItemsContainer">
+                        <div class="empty-items-box">請先在上方選擇「檢查表」，系統會自動帶出該表所有檢查項目。</div>
                     </div>
-
-                    <!-- 若還有更多檢查項目，可照上方 .check-item 結構往下加 -->
                 </div>
 
                 <div class="section-box">
-                    <div class="section-header"><span>備註與現場簽名</span></div>
+                    <div class="section-header"><span>3. 整體備註與現場簽名</span></div>
                     <div class="form-group">
-                        <label for="remark">缺失說明 / 改善備註（選填）</label>
-                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請簡述位置與改善情形"></textarea>
+                        <label for="remark">整體缺失說明 / 改善備註（選填）</label>
+                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請補充整體缺失位置或改善對策"></textarea>
                     </div>
                     <div class="form-group">
                         <label>檢查人員簽名（必填）</label>
@@ -861,7 +930,7 @@
                         </div>
                     </div>
 
-                    <button type="submit" id="submitBtn" class="btn-submit">送出自檢表</button>
+                    <button type="submit" id="submitBtn" class="btn-submit">送出自主檢查表</button>
                     <div id="statusMsg" class="status-msg"></div>
                 </div>
             </form>
@@ -869,6 +938,9 @@
     </div>
 
     <script>
+        // 內建自《自動檢查表單系統.xlsx》之「表單主檔」與「表單內容設計」
+        const CHECKLIST_DB = __CHECKLIST_DB_JSON__;
+
         const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
         const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
         const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
@@ -876,13 +948,13 @@
 
         const SHEET_INDICATOR_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
         const SHEET_PERMIT_URL    = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
-        const GAS_WEB_APP_URL     = ""; // 之後填入你的 GAS 部署網址
+        const GAS_WEB_APP_URL     = ""; // 填入你的 Google Apps Script 網頁應用程式網址（/exec）
 
         let currentLang = 'zh';
         let indicatorData = {};
         let rawPermitRows = [];
+        let activeChecklistCode = "";
 
-        // 預設今天日期
         const checkDateInput = document.getElementById('checkDate');
         if (checkDateInput) {
             const now = new Date();
@@ -890,6 +962,91 @@
             const mm = String(now.getMonth() + 1).padStart(2, '0');
             const dd = String(now.getDate()).padStart(2, '0');
             checkDateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function initChecklistDropdown() {
+            const selectEl = document.getElementById('checklistSelect');
+            if (!selectEl || !CHECKLIST_DB || !Array.isArray(CHECKLIST_DB.masters)) return;
+
+            CHECKLIST_DB.masters.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.code;
+                const count = (CHECKLIST_DB.itemsByCode[m.code] || []).length;
+                opt.textContent = `${m.code}｜[${m.category}] ${m.name.trim()}（${count} 題）`;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        function renderChecklistItems(code) {
+            activeChecklistCode = code || "";
+            const container = document.getElementById('dynamicItemsContainer');
+            const badgeEl = document.getElementById('itemCountBadge');
+            const bannerEl = document.getElementById('checklistMetaBanner');
+            const bannerTextEl = document.getElementById('checklistMetaText');
+
+            if (!code) {
+                badgeEl.innerText = "尚未選擇檢查表";
+                bannerEl.style.display = "none";
+                container.innerHTML = `<div class="empty-items-box">請先在上方選擇「檢查表」，系統會自動帶出該表所有檢查項目。</div>`;
+                return;
+            }
+
+            const master = (CHECKLIST_DB.masters || []).find(m => m.code === code);
+            const items = CHECKLIST_DB.itemsByCode[code] || [];
+
+            badgeEl.innerText = `共 ${items.length} 項題目`;
+            bannerEl.style.display = "flex";
+            bannerTextEl.innerHTML = `<strong>${code}｜${master ? master.name.trim() : ''}</strong>（類別：${master ? master.category : ''}）`;
+
+            if (items.length === 0) {
+                container.innerHTML = `<div class="empty-items-box">此檢查表目前尚無題目資料。</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            items.forEach((item, idx) => {
+                const fieldName = `q_${item.itemId}_${idx}`;
+                const remarkId = `rem_${item.itemId}_${idx}`;
+                const card = document.createElement('div');
+                card.className = 'check-item';
+                card.dataset.itemId = item.itemId;
+                card.dataset.seq = item.seq;
+                card.dataset.content = item.content;
+                card.dataset.fieldName = fieldName;
+                card.dataset.remarkId = remarkId;
+
+                card.innerHTML = `
+                    <div class="check-item-header">
+                        <div class="check-item-title">${item.seq ? item.seq + '. ' : ''}${escapeHtml(item.content)}</div>
+                        <span class="check-item-id">${escapeHtml(item.itemId)}</span>
+                    </div>
+                    <div class="radio-group">
+                        <label><input type="radio" name="${fieldName}" value="合格" required /><span>○ 合格</span></label>
+                        <label><input type="radio" name="${fieldName}" value="不合格" /><span>✕ 不合格</span></label>
+                        <label><input type="radio" name="${fieldName}" value="不適用" /><span>／ 不適用</span></label>
+                    </div>
+                    <input type="text" id="${remarkId}" class="item-remark-input" placeholder="本題備註 / 缺失說明（選填）" />
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function markAllPass() {
+            const cards = document.querySelectorAll('#dynamicItemsContainer .check-item');
+            if (!cards.length) return;
+            cards.forEach(card => {
+                const fieldName = card.dataset.fieldName;
+                const passRadio = card.querySelector(`input[name="${fieldName}"][value="合格"]`);
+                if (passRadio) passRadio.checked = true;
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&')
+                .replace(/</g, '<')
+                .replace(/>/g, '>')
+                .replace(/"/g, '"');
         }
 
         function switchModeTab(tabName) {
@@ -905,22 +1062,46 @@
 
         function parseCSV(text) {
             const rows = [];
-            let row = []; let col = ""; let inQuotes = false;
+            let row = [];
+            let col = "";
+            let inQuotes = false;
             for (let i = 0; i < text.length; i++) {
-                let char = text[i]; let nextChar = text[i + 1];
+                let char = text[i];
+                let nextChar = text[i + 1];
                 if (inQuotes) {
-                    if (char === '"') { if (nextChar === '"') { col += '"'; i++; } else { inQuotes = false; } }
-                    else { col += char; }
+                    if (char === '"') {
+                        if (nextChar === '"') {
+                            col += '"';
+                            i++;
+                        } else {
+                            inQuotes = false;
+                        }
+                    } else {
+                        col += char;
+                    }
                 } else {
-                    if (char === '"') { inQuotes = true; }
-                    else if (char === ',') { row.push(col); col = ""; }
-                    else if (char === '\n' || char === '\r') {
-                        if (char === '\r' && nextChar === '\n') { i++; }
-                        row.push(col); rows.push(row); row = []; col = "";
-                    } else { col += char; }
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(col);
+                        col = "";
+                    } else if (char === '\n' || char === '\r') {
+                        if (char === '\r' && nextChar === '\n') {
+                            i++;
+                        }
+                        row.push(col);
+                        rows.push(row);
+                        row = [];
+                        col = "";
+                    } else {
+                        col += char;
+                    }
                 }
             }
-            if (col || row.length > 0) { row.push(col); rows.push(row); }
+            if (col.length > 0 || row.length > 0) {
+                row.push(col);
+                rows.push(row);
+            }
             return rows;
         }
 
@@ -975,11 +1156,16 @@
         function renderIndicators() {
             document.getElementById('update-time').innerText = "系統連動更新時間：" + (indicatorData.updateTime || '');
 
-            if (indicatorData.escapeImg) {
-                const imgEl = document.getElementById('escape-route-img');
-                imgEl.src = indicatorData.escapeImg;
+            const imgEl = document.getElementById('escape-route-img');
+            const loadingEl = document.getElementById('escape-route-loading');
+            if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== '') {
+                imgEl.src = indicatorData.escapeImg.trim();
                 imgEl.style.display = 'inline-block';
-                document.getElementById('escape-route-loading').style.display = 'none';
+                loadingEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                loadingEl.style.display = 'block';
+                loadingEl.innerText = '目前尚未設定逃生路線圖網址';
             }
 
             if (indicatorData.legalText) {
@@ -1026,15 +1212,15 @@
             if (currentLang === 'zh') {
                 document.getElementById('content-safety').innerText = indicatorData.safetyNoticeZh;
                 document.getElementById('heat-index-tip').innerText = indicatorData.heatTipZh;
-                document.getElementById('access-equipment-status').innerHTML = indicatorData.accessStatus.replace(/\n/g, '<br>');
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatus || '').replace(/\n/g, '<br>');
             } else if (currentLang === 'id') {
                 document.getElementById('content-safety').innerText = indicatorData.safetyNoticeId;
                 document.getElementById('heat-index-tip').innerText = indicatorData.heatTipId;
-                document.getElementById('access-equipment-status').innerHTML = indicatorData.accessStatusId.replace(/\n/g, '<br>');
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusId || '').replace(/\n/g, '<br>');
             } else if (currentLang === 'vi') {
                 document.getElementById('content-safety').innerText = indicatorData.safetyNoticeVi;
                 document.getElementById('heat-index-tip').innerText = indicatorData.heatTipVi;
-                document.getElementById('access-equipment-status').innerHTML = indicatorData.accessStatusVi.replace(/\n/g, '<br>');
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusVi || '').replace(/\n/g, '<br>');
             }
         }
 
@@ -1099,7 +1285,6 @@
             output.innerText = `${scale} 級`;
         }
 
-        // 手寫簽名板
         const canvas = document.getElementById('sigCanvas');
         const ctx = canvas ? canvas.getContext('2d') : null;
         let isDrawing = false;
@@ -1155,20 +1340,108 @@
             document.getElementById('sigHint').style.display = 'block';
         }
 
-        function submitForm(e) {
+        async function submitForm(e) {
             e.preventDefault();
             const msgEl = document.getElementById('statusMsg');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!activeChecklistCode) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '請先選擇「檢查表」後再填寫與送出。';
+                return;
+            }
+
+            const cards = document.querySelectorAll('#dynamicItemsContainer .check-item');
+            const details = [];
+            let hasFail = false;
+
+            for (const card of cards) {
+                const fieldName = card.dataset.fieldName;
+                const remarkId = card.dataset.remarkId;
+                const selectedVal = card.querySelector(`input[name="${fieldName}"]:checked`)?.value || '';
+                const itemRemark = document.getElementById(remarkId)?.value.trim() || '';
+
+                if (!selectedVal) {
+                    msgEl.className = 'status-msg status-err';
+                    msgEl.innerText = `尚有題目未作答（${card.dataset.seq || ''} ${card.dataset.content}），請逐題點選合格/不合格/不適用。`;
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (selectedVal === '不合格') hasFail = true;
+
+                details.push({
+                    itemId: card.dataset.itemId,
+                    seq: card.dataset.seq,
+                    content: card.dataset.content,
+                    result: selectedVal,
+                    remark: itemRemark
+                });
+            }
+
             if (!hasSigned) {
                 msgEl.className = 'status-msg status-err';
                 msgEl.innerText = '請先完成手寫簽名後再送出。';
                 return;
             }
+
+            const master = (CHECKLIST_DB.masters || []).find(m => m.code === activeChecklistCode);
+            const payload = {
+                checklistCode: activeChecklistCode,
+                checklistName: master ? master.name.trim() : '',
+                checkDate: document.getElementById('checkDate').value,
+                contractor: document.getElementById('contractor').value,
+                location: document.getElementById('location').value.trim(),
+                inspectorName: document.getElementById('inspectorName').value.trim(),
+                statusSummary: hasFail ? '有不合格項目' : '全數合格/不適用',
+                remark: document.getElementById('remark').value.trim(),
+                details: details,
+                signatureBase64: canvas.toDataURL('image/png')
+            };
+
             if (!GAS_WEB_APP_URL) {
                 msgEl.className = 'status-msg status-err';
-                msgEl.innerText = '尚未設定 GAS 後端網址，請貼上剩餘程式碼與 GAS 網址後完成串接。';
+                msgEl.innerText = `已驗證 ${details.length} 題作答與簽名（${payload.checklistCode}｜${payload.statusSummary}）。尚未填入 GAS_WEB_APP_URL，填入後即可寫入 Google Sheet 與 Drive。`;
                 return;
             }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '資料傳送中...';
+            msgEl.className = 'status-msg';
+            msgEl.style.display = 'none';
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                msgEl.className = 'status-msg status-ok';
+                msgEl.innerText = `✅ 已送出 ${payload.checklistCode} 自主檢查表（共 ${details.length} 題）與簽名！`;
+                document.getElementById('inspectForm').reset();
+                clearSignature();
+                renderChecklistItems("");
+                if (checkDateInput) {
+                    const now = new Date();
+                    checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                }
+            } catch (err) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = '送出自主檢查表';
+            }
         }
+
+        initChecklistDropdown();
     </script>
 </body>
-</html>
+</html>'''
+
+final_html = html_template.replace("__CHECKLIST_DB_JSON__", data_json)
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(final_html)
+
+print("Generated index.html size:", len(final_html))
