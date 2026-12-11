@@ -1352,9 +1352,378 @@ initSelects();
 renderDoneContractors();
 syncChecklistCSV(false);
 syncRecordsCSV(false);
-</script>
-</body>
-</html>
+  <script>
+        const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
+        const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
+        const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
+        document.getElementById('today-img').src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
+
+        const SHEET_INDICATOR_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
+        const SHEET_PERMIT_URL    = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
+        const GAS_WEB_APP_URL     = ""; // 填入你的 Google Apps Script 網頁應用程式網址（/exec）
+
+        let currentLang = 'zh';
+        let indicatorData = {};
+        let rawPermitRows = [];
+
+        const checkDateInput = document.getElementById('checkDate');
+        if (checkDateInput) {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            checkDateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function switchModeTab(tabName) {
+            document.getElementById('panel-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('panel-check').classList.toggle('active', tabName === 'check');
+            document.getElementById('tab-btn-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('tab-btn-check').classList.toggle('active', tabName === 'check');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabName === 'check') {
+                resizeCanvas();
+            }
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let col = "";
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let nextChar = text[i + 1];
+                if (inQuotes) {
+                    if (char === '"') {
+                        if (nextChar === '"') {
+                            col += '"';
+                            i++;
+                        } else {
+                            inQuotes = false;
+                        }
+                    } else {
+                        col += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(col);
+                        col = "";
+                    } else if (char === '\n' || char === '\r') {
+                        if (char === '\r' && nextChar === '\n') {
+                            i++;
+                        }
+                        row.push(col);
+                        rows.push(row);
+                        row = [];
+                        col = "";
+                    } else {
+                        col += char;
+                    }
+                }
+            }
+            if (col.length > 0 || row.length > 0) {
+                row.push(col);
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        fetch(SHEET_INDICATOR_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                if (rows.length > 1) {
+                    const row = rows[1];
+                    indicatorData = {
+                        updateTime: row[1] || '2026/11/11',
+                        heatIndex: row[2] || '黃色 (二級)',
+                        accessStatus: row[3] || '',
+                        safetyNoticeZh: row[5] || '東北季風增強，高處作業人員應確實配戴安全帶。',
+                        heatTipZh: row[18] || '⏳ 每工作 1 小時休息 10 分鐘',
+
+                        escapeImg: row[26] || '',
+                        officeNotice: row[27] || '',
+                        legalText: row[28] || '',
+                        windInputVal: row[29] || '',
+                        windScaleVal: row[30] || '',
+                        chemCount: row[31] || '',
+                        chemContent: row[32] || '',
+
+                        safetyNoticeId: row[19] || row[5],
+                        safetyNoticeVi: row[20] || row[5],
+                        heatTipId: row[21] || row[18],
+                        heatTipVi: row[22] || row[18],
+                        accessStatusId: row[23] || row[3],
+                        accessStatusVi: row[24] || row[3]
+                    };
+                    renderIndicators();
+                }
+            }).catch(err => console.log("Indicator fetch warning:", err));
+
+        fetch(SHEET_PERMIT_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                rawPermitRows = rows.slice(1);
+                renderPermits();
+            }).catch(err => console.log("Permit fetch warning:", err));
+
+        function switchLang(lang, btn) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderIndicators();
+            renderPermits();
+        }
+
+        function renderIndicators() {
+            document.getElementById('update-time').innerText = "系統連動更新時間：" + (indicatorData.updateTime || '');
+
+            const imgEl = document.getElementById('escape-route-img');
+            const loadingEl = document.getElementById('escape-route-loading');
+            if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== '') {
+                imgEl.src = indicatorData.escapeImg.trim();
+                imgEl.style.display = 'inline-block';
+                loadingEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                loadingEl.style.display = 'block';
+                loadingEl.innerText = '目前尚未設定逃生路線圖網址';
+            }
+
+            if (indicatorData.legalText) {
+                document.getElementById('legal-notice-content').innerText = indicatorData.legalText;
+            }
+
+            document.getElementById('content-office').innerText = indicatorData.officeNotice || '（目前無公告）';
+
+            if (indicatorData.windInputVal) {
+                document.getElementById('wind-speed-input').value = indicatorData.windInputVal;
+                calculateWindScale(indicatorData.windInputVal);
+            }
+            if (indicatorData.windScaleVal) {
+                document.getElementById('wind-scale-output').innerText = indicatorData.windScaleVal;
+            }
+
+            if (indicatorData.chemCount) {
+                document.getElementById('chem-total-count').innerText = indicatorData.chemCount;
+            }
+            document.getElementById('chem-list-content').innerText = indicatorData.chemContent || '包含自動噴漆、無收縮水泥、植筋膠、氣體鋼瓶等之清單預覽。';
+
+            const heatVal = indicatorData.heatIndex || '';
+            document.getElementById('heat-index-value').innerText = heatVal;
+            const heatBox = document.getElementById('heat-box-container');
+
+            heatBox.className = 'heat-box';
+            if (heatVal.includes("綠") || heatVal.includes("一")) {
+                heatBox.classList.add('heat-green');
+                document.getElementById('heat-index-desc').innerText = "Low Risk / 低度風險";
+            } else if (heatVal.includes("黃") || heatVal.includes("二")) {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            } else if (heatVal.includes("橘") || heatVal.includes("三")) {
+                heatBox.classList.add('heat-orange');
+                document.getElementById('heat-index-desc').innerText = "High Risk / 高度風險";
+            } else if (heatVal.includes("紅") || heatVal.includes("四")) {
+                heatBox.classList.add('heat-red');
+                document.getElementById('heat-index-desc').innerText = "Extreme Risk / 極高風險";
+            } else {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            }
+
+            if (currentLang === 'zh') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeZh;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipZh;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatus || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'id') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeId;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipId;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusId || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'vi') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeVi;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipVi;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusVi || '').replace(/\n/g, '<br>');
+            }
+        }
+
+        function renderPermits() {
+            const tbody = document.getElementById("permit-table-body");
+            tbody.innerHTML = "";
+
+            let validRows = rawPermitRows.filter(r => r && (r[1] || r[2]));
+            let startOfYesterday = new Date();
+            startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+            startOfYesterday.setHours(0, 0, 0, 0);
+
+            let activeRows = validRows.filter(r => {
+                let endTimeStr = (r[6] || "").trim();
+                if (!endTimeStr) return true;
+                let endDate = new Date(endTimeStr.replace(/-/g, "/"));
+                if (isNaN(endDate.getTime())) return true;
+                return endDate.getTime() >= startOfYesterday.getTime();
+            });
+
+            if (activeRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="padding:15px; color:#64748b;">目前無符合時間範圍之作業許可</td></tr>`;
+                return;
+            }
+
+            let displayRows = activeRows.slice(-6);
+            displayRows.sort((a, b) => {
+                let timeA = new Date((a[6] || 0).toString().replace(/-/g, "/")).getTime();
+                let timeB = new Date((b[6] || 0).toString().replace(/-/g, "/")).getTime();
+                return timeA - timeB;
+            });
+
+            displayRows.forEach(row => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><b>${row[1] || ''}</b></td>
+                    <td>${row[2] || ''}</td>
+                    <td><span class="status-badge status-approved">${row[3] || '核准'}</span></td>
+                    <td><span class="status-badge status-done">${row[4] === '未完成' ? '未完成' : (row[4] || '完成')}</span></td>
+                    <td>${row[5] || ''}</td>
+                    <td>${row[6] || ''}</td>
+                    <td><b>${row[7] || ''}</b></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function calculateWindScale(val) {
+            const speed = parseFloat(val);
+            const output = document.getElementById('wind-scale-output');
+            if (isNaN(speed)) { output.innerText = "-- 級"; return; }
+            let scale = 0;
+            if (speed >= 20.8) scale = 9;
+            else if (speed >= 17.2) scale = 8;
+            else if (speed >= 13.9) scale = 7;
+            else if (speed >= 10.8) scale = 6;
+            else if (speed >= 8.0)  scale = 5;
+            else if (speed >= 5.5)  scale = 4;
+            else if (speed >= 3.4)  scale = 3;
+            else if (speed >= 1.6)  scale = 2;
+            else if (speed >= 0.3)  scale = 1;
+            output.innerText = `${scale} 級`;
+        }
+
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let isDrawing = false;
+        let hasSigned = false;
+
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const prevData = hasSigned ? canvas.toDataURL() : null;
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+            if (prevData) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                img.src = prevData;
+            }
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        if (canvas && ctx) {
+            canvas.addEventListener('pointerdown', (e) => {
+                isDrawing = true;
+                hasSigned = true;
+                document.getElementById('sigHint').style.display = 'none';
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            });
+            window.addEventListener('pointerup', () => { isDrawing = false; });
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        function clearSignature() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
+            document.getElementById('sigHint').style.display = 'block';
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const msgEl = document.getElementById('statusMsg');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!hasSigned) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '請先完成手寫簽名後再送出。';
+                return;
+            }
+
+            const payload = {
+                checkDate: document.getElementById('checkDate').value,
+                contractor: document.getElementById('contractor').value,
+                location: document.getElementById('location').value.trim(),
+                inspectorName: document.getElementById('inspectorName').value.trim(),
+                item1: document.querySelector('input[name="item1"]:checked')?.value || '',
+                item2: document.querySelector('input[name="item2"]:checked')?.value || '',
+                item3: document.querySelector('input[name="item3"]:checked')?.value || '',
+                remark: document.getElementById('remark').value.trim(),
+                signatureBase64: canvas.toDataURL('image/png')
+            };
+
+            if (!GAS_WEB_APP_URL) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成前端介面與簽名驗證。';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '資料傳送中...';
+            msgEl.className = 'status-msg';
+            msgEl.style.display = 'none';
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                msgEl.className = 'status-msg status-ok';
+                msgEl.innerText = '✅ 已送出自檢表與簽名資料！請至 Google Sheet 或 Drive 確認寫入結果。';
+                document.getElementById('inspectForm').reset();
+                clearSignature();
+                if (checkDateInput) {
+                    const now = new Date();
+                    checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                }
+            } catch (err) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = '送出自檢表';
+            }
+        }
     </script>
 </body>
 </html>
