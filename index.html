@@ -6,17 +6,18 @@
     <title>工地動態即時資訊與自主檢查中心</title>
     <style>
         :root {
-            --bg-dark: #0b1120;
-            --card-dark: #111827;
-            --surface-dark: #0f172a;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary-blue: #2563eb;
+            --bg-light: #f1f5f9;
+            --card-light: #ffffff;
+            --surface-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --primary-blue: #1d4ed8;
             --accent-sky: #0284c7;
             --accent-green: #16a34a;
             --warning-red: #dc2626;
-            --border-color: #1f2937;
-            --border-subtle: #334155;
+            --border-color: #e2e8f0;
+            --border-subtle: #cbd5e1;
         }
 
         * {
@@ -28,14 +29,14 @@
 
         html, body {
             width: 100%;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             overflow-x: hidden;
             padding-bottom: 40px;
         }
 
         body {
-            padding: 6px;
+            padding: 8px;
         }
 
         .header-bar {
@@ -44,12 +45,12 @@
             justify-content: space-between;
             align-items: center;
             gap: 12px;
-            background: var(--card-dark);
+            background: var(--card-light);
             padding: 16px 20px;
             border-radius: 12px;
             margin-bottom: 14px;
             border: 1px solid var(--border-color);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
         }
 
         .header-left {
@@ -68,14 +69,14 @@
         .header-title {
             font-size: 21px;
             font-weight: bold;
-            color: #ffffff;
+            color: var(--text-dark);
             letter-spacing: 0.5px;
         }
 
         .live-badge {
-            background: rgba(37, 99, 235, 0.2);
-            color: #60a5fa;
-            border: 1px solid #2563eb;
+            background: #dbeafe;
+            color: var(--primary-blue);
+            border: 1px solid #93c5fd;
             padding: 2px 8px;
             border-radius: 12px;
             font-size: 11px;
@@ -97,10 +98,10 @@
         .visitor-counter-box {
             display: flex;
             gap: 15px;
-            background: var(--surface-dark);
+            background: var(--surface-light);
             padding: 6px 12px;
             border-radius: 8px;
-            border: 1px solid #1e293b;
+            border: 1px solid var(--border-color);
         }
 
         .counter-item {
@@ -112,7 +113,7 @@
 
         .counter-label {
             font-size: 10px;
-            color: #94a3b8;
+            color: var(--text-muted);
             font-weight: bold;
             letter-spacing: 0.5px;
             margin-bottom: 3px;
@@ -130,8 +131,8 @@
         }
 
         .lang-btn {
-            background: #1e293b;
-            color: #cbd5e1;
+            background: var(--surface-light);
+            color: var(--text-body);
             border: 1px solid var(--border-subtle);
             padding: 6px 12px;
             border-radius: 6px;
@@ -144,7 +145,7 @@
         .lang-btn.active {
             background: var(--primary-blue);
             color: #ffffff;
-            border-color: #3b82f6;
+            border-color: var(--primary-blue);
         }
 
         .mode-tabs {
@@ -158,18 +159,19 @@
             padding: 12px 14px;
             border-radius: 10px;
             border: 1px solid var(--border-subtle);
-            background: var(--card-dark);
-            color: #cbd5e1;
+            background: var(--card-light);
+            color: var(--text-body);
             font-size: 15px;
             font-weight: 700;
             cursor: pointer;
             transition: all 0.2s;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
         }
 
         .mode-tab-btn.active {
             background: var(--primary-blue);
             color: #ffffff;
-            border-color: #60a5fa;
+            border-color: var(--primary-blue);
         }
 
         .panel {
@@ -188,19 +190,21 @@
         }
 
         .notice-card, .section-box, .metric-card, .info-panel {
-            background: var(--card-dark);
+            background: var(--card-light);
             border-radius: 12px;
             padding: 16px;
             border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
         }
 
         .notice-card.alert {
             border-left: 5px solid var(--warning-red);
-            background: linear-gradient(135deg, #111827 0%, #1f1a1a 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
         }
 
         .notice-card.info {
             border-left: 5px solid var(--primary-blue);
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
         }
 
         .notice-card-title {
@@ -212,15 +216,15 @@
             justify-content: space-between;
         }
 
-        .notice-card.alert .notice-card-title { color: #f87171; }
-        .notice-card.info .notice-card-title { color: #60a5fa; }
+        .notice-card.alert .notice-card-title { color: #b91c1c; }
+        .notice-card.info .notice-card-title { color: var(--primary-blue); }
 
         .notice-badge {
             font-size: 10px;
             padding: 2px 6px;
             border-radius: 4px;
-            background: rgba(255,255,255,0.08);
-            color: #94a3b8;
+            background: rgba(15, 23, 42, 0.06);
+            color: var(--text-muted);
             letter-spacing: 0.5px;
         }
 
@@ -228,7 +232,7 @@
             font-size: 14px;
             line-height: 1.6;
             white-space: pre-wrap;
-            color: #cbd5e1;
+            color: var(--text-body);
             max-height: 130px;
             overflow-y: auto;
         }
@@ -240,7 +244,7 @@
         .section-header, .info-panel-header {
             font-size: 16px;
             font-weight: bold;
-            color: #38bdf8;
+            color: var(--primary-blue);
             margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
@@ -251,9 +255,9 @@
 
         .sync-badge {
             font-size: 11px;
-            background: rgba(22, 163, 74, 0.15);
-            color: #4ade80;
-            border: 1px solid #16a34a;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
             padding: 2px 8px;
             border-radius: 10px;
         }
@@ -262,38 +266,39 @@
             width: 100%;
             overflow-x: auto;
             border-radius: 8px;
-            border: 1px solid #1e293b;
+            border: 1px solid var(--border-color);
         }
 
         .custom-table {
             width: 100%;
             min-width: 750px;
             border-collapse: collapse;
-            color: #f8fafc;
-            background-color: var(--surface-dark);
+            color: var(--text-dark);
+            background-color: var(--card-light);
         }
 
         .custom-table th {
-            background-color: #1e293b;
-            color: #94a3b8;
+            background-color: var(--surface-light);
+            color: var(--text-muted);
             font-size: 12px;
             font-weight: 600;
             padding: 10px;
             text-align: center;
-            border-bottom: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-color);
             white-space: nowrap;
         }
 
         .custom-table td {
             padding: 10px;
             font-size: 13px;
-            border-bottom: 1px solid #1e293b;
+            border-bottom: 1px solid var(--border-color);
             text-align: center;
             white-space: nowrap;
+            color: var(--text-body);
         }
 
         .custom-table tr:hover {
-            background-color: rgba(30, 41, 59, 0.5);
+            background-color: #f8fafc;
         }
 
         .status-badge {
@@ -303,8 +308,8 @@
             font-weight: bold;
             font-size: 11px;
         }
-        .status-approved { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #16a34a; }
-        .status-done { background: rgba(37, 99, 235, 0.2); color: #60a5fa; border: 1px solid #2563eb; }
+        .status-approved { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .status-done { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
 
         .grid-2x2, .bottom-sections {
             display: grid;
@@ -316,7 +321,7 @@
         .metric-title {
             font-size: 15px;
             font-weight: bold;
-            color: #f1f5f9;
+            color: var(--text-dark);
             margin-bottom: 12px;
             display: flex;
             justify-content: space-between;
@@ -326,7 +331,8 @@
         .metric-badge {
             font-size: 11px;
             color: var(--text-muted);
-            background: #1e293b;
+            background: var(--surface-light);
+            border: 1px solid var(--border-color);
             padding: 2px 8px;
             border-radius: 4px;
         }
@@ -337,48 +343,51 @@
             text-align: center;
             margin-bottom: 12px;
             transition: all 0.3s;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
         }
-        .heat-green { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
-        .heat-yellow { background: linear-gradient(135deg, #ca8a04 0%, #a16207 100%); }
-        .heat-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
-        .heat-red { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .heat-green { background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); }
+        .heat-yellow { background: linear-gradient(135deg, #facc15 0%, #eab308 100%); }
+        .heat-orange { background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%); }
+        .heat-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
 
         .heat-level {
             font-size: 20px;
             font-weight: bold;
             color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
             margin-bottom: 4px;
         }
 
         .heat-desc {
             font-size: 12px;
-            color: #fef08a;
+            font-weight: 600;
+            color: #ffffff;
         }
 
         .metric-subtext {
             font-size: 13px;
-            color: var(--text-muted);
+            color: var(--text-body);
             line-height: 1.5;
             white-space: pre-wrap;
-            background: var(--surface-dark);
+            background: var(--surface-light);
             padding: 10px;
             border-radius: 8px;
-            border: 1px solid #1e293b;
+            border: 1px solid var(--border-color);
         }
 
         .access-status-text {
             font-size: 12pt;
             font-weight: bold;
-            color: #ef4444;
+            color: #b91c1c;
             line-height: 1.6;
             white-space: pre-wrap;
         }
 
         .wind-input {
             width: 100%;
-            background: var(--surface-dark);
+            background: var(--surface-light);
             border: 1px solid var(--border-subtle);
-            color: #fff;
+            color: var(--text-dark);
             padding: 8px 12px;
             border-radius: 6px;
             font-size: 14px;
@@ -386,29 +395,29 @@
         }
 
         .wind-result {
-            background: var(--surface-dark);
+            background: var(--surface-light);
             padding: 10px;
             border-radius: 6px;
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-color);
             font-size: 14px;
-            color: #38bdf8;
+            color: var(--primary-blue);
             font-weight: bold;
         }
 
         .legal-notice-box {
-            background: var(--surface-dark);
-            border: 1px solid #1e293b;
+            background: var(--surface-light);
+            border: 1px solid var(--border-color);
             border-radius: 8px;
             padding: 12px;
             font-size: 13px;
-            color: #cbd5e1;
+            color: var(--text-body);
             line-height: 1.6;
             white-space: pre-wrap;
             max-height: 250px;
             overflow-y: auto;
         }
 
-        /* 自主檢查表單樣式（深色系整合） */
+        /* 自主檢查表單樣式（亮色系） */
         .check-container {
             max-width: 720px;
             margin: 0 auto;
@@ -423,7 +432,7 @@
             font-size: 14px;
             font-weight: 600;
             margin-bottom: 6px;
-            color: #e2e8f0;
+            color: var(--text-dark);
         }
 
         .form-group input[type="text"],
@@ -435,23 +444,23 @@
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
             font-size: 15px;
-            background: var(--surface-dark);
-            color: #f8fafc;
+            background: var(--surface-light);
+            color: var(--text-dark);
         }
 
         .check-item {
-            border: 1px solid var(--border-subtle);
+            border: 1px solid var(--border-color);
             border-radius: 10px;
             padding: 12px;
             margin-bottom: 10px;
-            background: var(--surface-dark);
+            background: var(--surface-light);
         }
 
         .check-item-title {
             font-weight: 700;
             font-size: 15px;
             margin-bottom: 4px;
-            color: #f8fafc;
+            color: var(--text-dark);
         }
 
         .check-item-std {
@@ -471,8 +480,8 @@
             padding: 8px 4px;
             border: 1px solid var(--border-subtle);
             border-radius: 8px;
-            background: var(--card-dark);
-            color: #e2e8f0;
+            background: var(--card-light);
+            color: var(--text-body);
             margin: 0;
             cursor: pointer;
             font-size: 14px;
@@ -488,25 +497,25 @@
         }
 
         .radio-group label:has(input[value="合格"]:checked) {
-            background: rgba(22, 163, 74, 0.25);
-            border-color: #22c55e;
-            color: #86efac;
+            background: #dcfce7;
+            border-color: #16a34a;
+            color: #166534;
         }
 
         .radio-group label:has(input[value="不合格"]:checked) {
-            background: rgba(220, 38, 38, 0.25);
-            border-color: #ef4444;
-            color: #fca5a5;
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #991b1b;
         }
 
         .radio-group label:has(input[value="不適用"]:checked) {
-            background: rgba(148, 163, 184, 0.25);
-            border-color: #94a3b8;
-            color: #e2e8f0;
+            background: #e2e8f0;
+            border-color: #64748b;
+            color: #1e293b;
         }
 
         .sig-wrapper {
-            border: 2px dashed var(--border-subtle);
+            border: 2px dashed #94a3b8;
             border-radius: 10px;
             background: #ffffff;
             position: relative;
@@ -537,8 +546,8 @@
         }
 
         .btn-clear {
-            background: #1e293b;
-            color: #e2e8f0;
+            background: var(--surface-light);
+            color: var(--text-body);
             border: 1px solid var(--border-subtle);
             padding: 6px 12px;
             border-radius: 6px;
@@ -560,7 +569,7 @@
         }
 
         .btn-submit:disabled {
-            background: #475569;
+            background: #94a3b8;
             cursor: not-allowed;
         }
 
@@ -588,16 +597,16 @@
 
         .status-ok {
             display: block;
-            background: rgba(22, 163, 74, 0.2);
-            color: #86efac;
-            border: 1px solid #16a34a;
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
         }
 
         .status-err {
             display: block;
-            background: rgba(220, 38, 38, 0.2);
-            color: #fca5a5;
-            border: 1px solid #dc2626;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
         }
     </style>
 </head>
@@ -675,7 +684,7 @@
                         </tr>
                     </thead>
                     <tbody id="permit-table-body">
-                        <tr><td colspan="7" style="padding:15px; color:#94a3b8;">資料載入中...</td></tr>
+                        <tr><td colspan="7" style="padding:15px; color:#64748b;">資料載入中...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -714,8 +723,8 @@
                     <input type="number" id="wind-speed-input" class="wind-input" placeholder="輸入測得風速 (m/s)" oninput="calculateWindScale(this.value)">
                 </div>
                 <div class="wind-result" id="wind-result-box">
-                    CALCULATED WIND SCALE: <span id="wind-scale-output" style="color: #f59e0b;">-- 級</span>
-                    <span id="sheet-wind-display" style="font-size:12px; color:#94a3b8; margin-left:5px;"></span>
+                    CALCULATED WIND SCALE: <span id="wind-scale-output" style="color: #d97706;">-- 級</span>
+                    <span id="sheet-wind-display" style="font-size:12px; color:#64748b; margin-left:5px;"></span>
                 </div>
             </div>
 
@@ -724,11 +733,11 @@
                     <span>🧪 全廠危害性化學品管制</span>
                     <span class="metric-badge">Chemical SDS</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; background: var(--surface-dark); padding: 10px; border-radius: 8px; border: 1px solid #1e293b;">
-                    <span style="font-size: 13px; color: #cbd5e1;">目前報備列管項目</span>
-                    <span id="chem-total-count" style="font-size: 16px; font-weight: bold; color: #38bdf8;">-- 項物料</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; background: var(--surface-light); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
+                    <span style="font-size: 13px; color: var(--text-body);">目前報備列管項目</span>
+                    <span id="chem-total-count" style="font-size: 16px; font-weight: bold; color: var(--primary-blue);">-- 項物料</span>
                 </div>
-                <div id="chem-list-content" style="font-size: 12px; color: #94a3b8; line-height: 1.4; max-height: 80px; overflow-y: auto; white-space: pre-wrap;">
+                <div id="chem-list-content" style="font-size: 12px; color: var(--text-muted); line-height: 1.4; max-height: 80px; overflow-y: auto; white-space: pre-wrap;">
                     載入中...
                 </div>
             </div>
@@ -740,14 +749,14 @@
                     <span>🚨 最新逃生路線圖資</span>
                     <span class="metric-badge">Evacuation Routes</span>
                 </div>
-                <div style="text-align: center; background: var(--surface-dark); padding: 10px; border-radius: 8px; border: 1px solid #1e293b;">
+                <div style="text-align: center; background: var(--surface-light); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);">
                     <img id="escape-route-img"
                          src=""
                          alt="最新逃生路線圖"
                          style="width: 100%; max-height: 280px; object-fit: contain; border-radius: 6px; cursor: pointer; display: none;"
                          onclick="if(this.src) window.open(this.src, '_blank')">
-                    <div id="escape-route-loading" style="padding: 40px; color: #94a3b8; font-size: 13px;">載入最新逃生路線圖中...</div>
-                    <div style="font-size: 11px; color: #94a3b8; margin-top: 6px;">
+                    <div id="escape-route-loading" style="padding: 40px; color: var(--text-muted); font-size: 13px;">載入最新逃生路線圖中...</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">
                         🔍 點擊圖片可開啟高解析度原圖
                     </div>
                 </div>
@@ -762,6 +771,476 @@
                     載入中...
                 </div>
             </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+            <button class="btn-jump" onclick="switchModeTab('check')">已詳閱資訊 ➔ 前往填寫今日自檢表</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁二：一頁式自檢表＋手寫簽名 ==================== -->
+    <div id="panel-check" class="panel">
+        <div class="check-container">
+            <form id="inspectForm" onsubmit="submitForm(event)">
+                <div class="section-box">
+                    <div class="section-header"><span>基本資料（必填）</span></div>
+                    <div class="form-group">
+                        <label for="checkDate">檢查日期</label>
+                        <input type="date" id="checkDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="contractor">承攬廠商 / 工班</label>
+                        <select id="contractor" required>
+                            <option value="">-- 請選擇承攬商 --</option>
+                            <option value="新時代-鋼構">新時代-鋼構</option>
+                            <option value="宏達-機電">宏達-機電</option>
+                            <option value="大成-模板">大成-模板</option>
+                            <option value="永興-泥作">永興-泥作</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">施工位置 / 區域</label>
+                        <input type="text" id="location" placeholder="例如：A棟2樓東側、1F構台區" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="inspectorName">檢查人員（領班/現場負責人）姓名</label>
+                        <input type="text" id="inspectorName" placeholder="請輸入真實姓名" required />
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-header"><span>安全衛生自主檢查項目</span></div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">1. 個人防護具穿戴</div>
+                        <div class="check-item-std">標準：安全帽扣帶扣妥、背負式安全帶雙掛鉤確實</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item1" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item1" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item1" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">2. 開口與高處墜落防護</div>
+                        <div class="check-item-std">標準：護欄、安全網、覆工板固定無鬆動且設有警示</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item2" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item2" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item2" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+
+                    <div class="check-item">
+                        <div class="check-item-title">3. 移動式起重機／機具檢點</div>
+                        <div class="check-item-std">標準：一機三證齊全、防滑舌片正常、下方淨空管制</div>
+                        <div class="radio-group">
+                            <label><input type="radio" name="item3" value="合格" required /><span>○ 合格</span></label>
+                            <label><input type="radio" name="item3" value="不合格" /><span>✕ 不合格</span></label>
+                            <label><input type="radio" name="item3" value="不適用" /><span>／ 不適用</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-header"><span>備註與現場簽名</span></div>
+                    <div class="form-group">
+                        <label for="remark">缺失說明 / 改善備註（選填）</label>
+                        <textarea id="remark" rows="3" placeholder="若有「不合格」項目，請簡述位置與改善情形"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>檢查人員簽名（必填）</label>
+                        <div class="sig-wrapper">
+                            <canvas id="sigCanvas"></canvas>
+                            <div id="sigHint" class="sig-hint">請在此處手寫簽名</div>
+                        </div>
+                        <div class="sig-actions">
+                            <button type="button" class="btn-clear" onclick="clearSignature()">清除簽名</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-submit">送出自檢表</button>
+                    <div id="statusMsg" class="status-msg"></div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const options = { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' };
+        const parts = new Intl.DateTimeFormat('zh-TW', options).formatToParts(new Date());
+        const twDateKey = `${parts.find(p => p.type === 'year').value}${parts.find(p => p.type === 'month').value}${parts.find(p => p.type === 'day').value}`;
+        document.getElementById('today-img').src = `https://count.getloli.com/@today_testfttpc_${twDateKey}?name=today_testfttpc_${twDateKey}&theme=sketch-2&padding=4&offset=0&align=top&scale=0.2&pixelated=1&darkmode=auto&edge=true`;
+
+        const SHEET_INDICATOR_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQUpWDarOzgKcxtOvyNdg-3jPAyBxpZx97K41AiHCAt1MhxbS1roeoi5FU3W-Nrk5IUX5XDFuhYG236/pub?output=csv";
+        const SHEET_PERMIT_URL    = "https://docs.google.com/spreadsheets/d/1_S-ipPn1XKzghBUUCUKdGXPwSe6rTMJiZ2yEdIKR8kc/gviz/tq?tqx=out:csv&sheet=%E5%BB%A0%E5%95%86%E7%94%B3%E8%AB%8B%E4%BD%9C%E6%A5%AD%E8%A8%B1%E5%8F%AF";
+        const GAS_WEB_APP_URL     = ""; // 填入你的 Google Apps Script 網頁應用程式網址（/exec）
+
+        let currentLang = 'zh';
+        let indicatorData = {};
+        let rawPermitRows = [];
+
+        const checkDateInput = document.getElementById('checkDate');
+        if (checkDateInput) {
+            const now = new Date();
+            const yyyy = now.getFullYear();
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const dd = String(now.getDate()).padStart(2, '0');
+            checkDateInput.value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function switchModeTab(tabName) {
+            document.getElementById('panel-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('panel-check').classList.toggle('active', tabName === 'check');
+            document.getElementById('tab-btn-info').classList.toggle('active', tabName === 'info');
+            document.getElementById('tab-btn-check').classList.toggle('active', tabName === 'check');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (tabName === 'check') {
+                resizeCanvas();
+            }
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let col = "";
+            let inQuotes = false;
+            for (let i = 0; i < text.length; i++) {
+                let char = text[i];
+                let nextChar = text[i + 1];
+                if (inQuotes) {
+                    if (char === '"') {
+                        if (nextChar === '"') {
+                            col += '"';
+                            i++;
+                        } else {
+                            inQuotes = false;
+                        }
+                    } else {
+                        col += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(col);
+                        col = "";
+                    } else if (char === '\n' || char === '\r') {
+                        if (char === '\r' && nextChar === '\n') {
+                            i++;
+                        }
+                        row.push(col);
+                        rows.push(row);
+                        row = [];
+                        col = "";
+                    } else {
+                        col += char;
+                    }
+                }
+            }
+            if (col.length > 0 || row.length > 0) {
+                row.push(col);
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        fetch(SHEET_INDICATOR_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                if (rows.length > 1) {
+                    const row = rows[1];
+                    indicatorData = {
+                        updateTime: row[1] || '2026/11/11',
+                        heatIndex: row[2] || '黃色 (二級)',
+                        accessStatus: row[3] || '',
+                        safetyNoticeZh: row[5] || '東北季風增強，高處作業人員應確實配戴安全帶。',
+                        heatTipZh: row[18] || '⏳ 每工作 1 小時休息 10 分鐘',
+
+                        escapeImg: row[26] || '',
+                        officeNotice: row[27] || '',
+                        legalText: row[28] || '',
+                        windInputVal: row[29] || '',
+                        windScaleVal: row[30] || '',
+                        chemCount: row[31] || '',
+                        chemContent: row[32] || '',
+
+                        safetyNoticeId: row[19] || row[5],
+                        safetyNoticeVi: row[20] || row[5],
+                        heatTipId: row[21] || row[18],
+                        heatTipVi: row[22] || row[18],
+                        accessStatusId: row[23] || row[3],
+                        accessStatusVi: row[24] || row[3]
+                    };
+                    renderIndicators();
+                }
+            }).catch(err => console.log("Indicator fetch warning:", err));
+
+        fetch(SHEET_PERMIT_URL)
+            .then(res => res.text())
+            .then(text => {
+                const rows = parseCSV(text);
+                rawPermitRows = rows.slice(1);
+                renderPermits();
+            }).catch(err => console.log("Permit fetch warning:", err));
+
+        function switchLang(lang, btn) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderIndicators();
+            renderPermits();
+        }
+
+        function renderIndicators() {
+            document.getElementById('update-time').innerText = "系統連動更新時間：" + (indicatorData.updateTime || '');
+
+            const imgEl = document.getElementById('escape-route-img');
+            const loadingEl = document.getElementById('escape-route-loading');
+            if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== '') {
+                imgEl.src = indicatorData.escapeImg.trim();
+                imgEl.style.display = 'inline-block';
+                loadingEl.style.display = 'none';
+            } else {
+                imgEl.style.display = 'none';
+                loadingEl.style.display = 'block';
+                loadingEl.innerText = '目前尚未設定逃生路線圖網址';
+            }
+
+            if (indicatorData.legalText) {
+                document.getElementById('legal-notice-content').innerText = indicatorData.legalText;
+            }
+
+            document.getElementById('content-office').innerText = indicatorData.officeNotice || '（目前無公告）';
+
+            if (indicatorData.windInputVal) {
+                document.getElementById('wind-speed-input').value = indicatorData.windInputVal;
+                calculateWindScale(indicatorData.windInputVal);
+            }
+            if (indicatorData.windScaleVal) {
+                document.getElementById('wind-scale-output').innerText = indicatorData.windScaleVal;
+            }
+
+            if (indicatorData.chemCount) {
+                document.getElementById('chem-total-count').innerText = indicatorData.chemCount;
+            }
+            document.getElementById('chem-list-content').innerText = indicatorData.chemContent || '包含自動噴漆、無收縮水泥、植筋膠、氣體鋼瓶等之清單預覽。';
+
+            const heatVal = indicatorData.heatIndex || '';
+            document.getElementById('heat-index-value').innerText = heatVal;
+            const heatBox = document.getElementById('heat-box-container');
+
+            heatBox.className = 'heat-box';
+            if (heatVal.includes("綠") || heatVal.includes("一")) {
+                heatBox.classList.add('heat-green');
+                document.getElementById('heat-index-desc').innerText = "Low Risk / 低度風險";
+            } else if (heatVal.includes("黃") || heatVal.includes("二")) {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            } else if (heatVal.includes("橘") || heatVal.includes("三")) {
+                heatBox.classList.add('heat-orange');
+                document.getElementById('heat-index-desc').innerText = "High Risk / 高度風險";
+            } else if (heatVal.includes("紅") || heatVal.includes("四")) {
+                heatBox.classList.add('heat-red');
+                document.getElementById('heat-index-desc').innerText = "Extreme Risk / 極高風險";
+            } else {
+                heatBox.classList.add('heat-yellow');
+                document.getElementById('heat-index-desc').innerText = "Moderate Risk / 中度風險";
+            }
+
+            if (currentLang === 'zh') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeZh;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipZh;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatus || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'id') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeId;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipId;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusId || '').replace(/\n/g, '<br>');
+            } else if (currentLang === 'vi') {
+                document.getElementById('content-safety').innerText = indicatorData.safetyNoticeVi;
+                document.getElementById('heat-index-tip').innerText = indicatorData.heatTipVi;
+                document.getElementById('access-equipment-status').innerHTML = (indicatorData.accessStatusVi || '').replace(/\n/g, '<br>');
+            }
+        }
+
+        function renderPermits() {
+            const tbody = document.getElementById("permit-table-body");
+            tbody.innerHTML = "";
+
+            let validRows = rawPermitRows.filter(r => r && (r[1] || r[2]));
+            let startOfYesterday = new Date();
+            startOfYesterday.setDate(startOfYesterday.getDate() - 1);
+            startOfYesterday.setHours(0, 0, 0, 0);
+
+            let activeRows = validRows.filter(r => {
+                let endTimeStr = (r[6] || "").trim();
+                if (!endTimeStr) return true;
+                let endDate = new Date(endTimeStr.replace(/-/g, "/"));
+                if (isNaN(endDate.getTime())) return true;
+                return endDate.getTime() >= startOfYesterday.getTime();
+            });
+
+            if (activeRows.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="padding:15px; color:#64748b;">目前無符合時間範圍之作業許可</td></tr>`;
+                return;
+            }
+
+            let displayRows = activeRows.slice(-6);
+            displayRows.sort((a, b) => {
+                let timeA = new Date((a[6] || 0).toString().replace(/-/g, "/")).getTime();
+                let timeB = new Date((b[6] || 0).toString().replace(/-/g, "/")).getTime();
+                return timeA - timeB;
+            });
+
+            displayRows.forEach(row => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><b>${row[1] || ''}</b></td>
+                    <td>${row[2] || ''}</td>
+                    <td><span class="status-badge status-approved">${row[3] || '核准'}</span></td>
+                    <td><span class="status-badge status-done">${row[4] === '未完成' ? '未完成' : (row[4] || '完成')}</span></td>
+                    <td>${row[5] || ''}</td>
+                    <td>${row[6] || ''}</td>
+                    <td><b>${row[7] || ''}</b></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function calculateWindScale(val) {
+            const speed = parseFloat(val);
+            const output = document.getElementById('wind-scale-output');
+            if (isNaN(speed)) { output.innerText = "-- 級"; return; }
+            let scale = 0;
+            if (speed >= 20.8) scale = 9;
+            else if (speed >= 17.2) scale = 8;
+            else if (speed >= 13.9) scale = 7;
+            else if (speed >= 10.8) scale = 6;
+            else if (speed >= 8.0)  scale = 5;
+            else if (speed >= 5.5)  scale = 4;
+            else if (speed >= 3.4)  scale = 3;
+            else if (speed >= 1.6)  scale = 2;
+            else if (speed >= 0.3)  scale = 1;
+            output.innerText = `${scale} 級`;
+        }
+
+        const canvas = document.getElementById('sigCanvas');
+        const ctx = canvas ? canvas.getContext('2d') : null;
+        let isDrawing = false;
+        let hasSigned = false;
+
+        function resizeCanvas() {
+            if (!canvas || !ctx) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+            const prevData = hasSigned ? canvas.toDataURL() : null;
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.lineWidth = 2.5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = '#0f172a';
+            if (prevData) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                img.src = prevData;
+            }
+        }
+
+        function getPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        if (canvas && ctx) {
+            canvas.addEventListener('pointerdown', (e) => {
+                isDrawing = true;
+                hasSigned = true;
+                document.getElementById('sigHint').style.display = 'none';
+                const pos = getPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            });
+            canvas.addEventListener('pointermove', (e) => {
+                if (!isDrawing) return;
+                const pos = getPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            });
+            window.addEventListener('pointerup', () => { isDrawing = false; });
+            window.addEventListener('resize', resizeCanvas);
+        }
+
+        function clearSignature() {
+            if (!canvas || !ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSigned = false;
+            document.getElementById('sigHint').style.display = 'block';
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            const msgEl = document.getElementById('statusMsg');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (!hasSigned) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '請先完成手寫簽名後再送出。';
+                return;
+            }
+
+            const payload = {
+                checkDate: document.getElementById('checkDate').value,
+                contractor: document.getElementById('contractor').value,
+                location: document.getElementById('location').value.trim(),
+                inspectorName: document.getElementById('inspectorName').value.trim(),
+                item1: document.querySelector('input[name="item1"]:checked')?.value || '',
+                item2: document.querySelector('input[name="item2"]:checked')?.value || '',
+                item3: document.querySelector('input[name="item3"]:checked')?.value || '',
+                remark: document.getElementById('remark').value.trim(),
+                signatureBase64: canvas.toDataURL('image/png')
+            };
+
+            if (!GAS_WEB_APP_URL) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '尚未填入 GAS_WEB_APP_URL，目前僅完成前端介面與簽名驗證。';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = '資料傳送中...';
+            msgEl.className = 'status-msg';
+            msgEl.style.display = 'none';
+
+            try {
+                await fetch(GAS_WEB_APP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                msgEl.className = 'status-msg status-ok';
+                msgEl.innerText = '✅ 已送出自檢表與簽名資料！請至 Google Sheet 或 Drive 確認寫入結果。';
+                document.getElementById('inspectForm').reset();
+                clearSignature();
+                if (checkDateInput) {
+                    const now = new Date();
+                    checkDateInput.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+                }
+            } catch (err) {
+                msgEl.className = 'status-msg status-err';
+                msgEl.innerText = '❌ 傳送失敗，請檢查網路或 GAS 部署網址權限。';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = '送出自檢表';
+            }
+        }
+    </script>
+</body>
+</html>
         </div>
 
         <div style="margin-top: 1
