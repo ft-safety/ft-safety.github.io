@@ -804,25 +804,25 @@
 💧 提供陰涼休息場所與充足飲水</div>
             </div>
 
-            <div class="metric-card">
-                <div class="metric-title">
-                    <span>🪜 上下設備使用狀況</span>
-                    <span class="metric-badge">Access Status</span>
-                </div>
-                <div id="access-equipment-status" class="metric-subtext access-status-text" style="max-height: 120px; overflow-y: auto; margin-bottom: 8px;">
-                    載入中...
-                </div>
-                <div id="access-equipment-img-box" style="display: none; text-align: center; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
-                    <img id="access-equipment-img"
-                         src=""
-                         alt="上下設備圖面"
-                         style="width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; cursor: pointer;"
-                         onclick="if(this.src) window.open(this.src, '_blank')">
-                    <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
-                        🔍 點擊圖面可開啟原圖
-                    </div>
+<div class="metric-card">
+            <div class="metric-title">
+                <span>🪜 上下設備使用狀況</span>
+                <span class="metric-badge">Access Status</span>
+            </div>
+            <div id="access-equipment-status" class="metric-subtext access-status-text" style="max-height: 120px; overflow-y: auto; margin-bottom: 8px;">
+                載入中...
+            </div>
+            <div id="access-equipment-img-box" style="display: none; text-align: center; background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                <img id="access-equipment-img"
+                     src=""
+                     alt="上下設備圖面"
+                     style="width: 100%; max-height: 220px; object-fit: contain; border-radius: 6px; cursor: pointer;"
+                     onclick="if(this.src) window.open(this.src, '_blank')">
+                <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
+                    🔍 點擊圖面可開啟原圖
                 </div>
             </div>
+        </div>
 
             <div class="metric-card">
                 <div class="metric-title">
@@ -1018,16 +1018,6 @@
         let indicatorData = {};
         let rawPermitRows = [];
 
-        function normalizeDriveImgUrl(rawVal) {
-            const val = (rawVal || '').trim();
-            if (!val) return '';
-            const driveMatch = val.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || val.match(/[?&]id=([a-zA-Z0-9_-]+)/);
-            if (driveMatch && driveMatch[1]) {
-                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
-            }
-            return /^https?:\/\//i.test(val) ? val : '';
-        }
-
         let checklistDB = {
             masters: [
                 { code: "CH-01", category: "施工作業", name: "模板施工營造作業檢點表" },
@@ -1079,10 +1069,10 @@
 
         function escHtml(s) {
             return String(s ?? "")
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, """);
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         function formatNowTaipei() {
@@ -1199,7 +1189,6 @@
                 const rows = parseCSV(text);
                 if (rows.length > 1) {
                     const row = rows[1];
-                    const candidateAg = [row[33], row[32], row[34]].find(v => /https?:\/\//i.test((v || '').trim())) || '';
                     indicatorData = {
                         updateTime: row[1] || '2026/11/11',
                         heatIndex: row[2] || '黃色 (二級)',
@@ -1214,7 +1203,6 @@
                         windScaleVal: row[30] || '',
                         chemCount: row[31] || '',
                         chemContent: row[32] || '',
-                        accessImg: candidateAg,
 
                         safetyNoticeId: row[19] || row[5],
                         safetyNoticeVi: row[20] || row[5],
@@ -1248,30 +1236,14 @@
 
             const imgEl = document.getElementById('escape-route-img');
             const loadingEl = document.getElementById('escape-route-loading');
-            const escapeImgUrl = normalizeDriveImgUrl(indicatorData.escapeImg);
-            if (escapeImgUrl) {
-                imgEl.src = escapeImgUrl;
+            if (indicatorData.escapeImg && indicatorData.escapeImg.trim() !== '') {
+                imgEl.src = indicatorData.escapeImg.trim();
                 imgEl.style.display = 'inline-block';
                 loadingEl.style.display = 'none';
             } else {
                 imgEl.style.display = 'none';
                 loadingEl.style.display = 'block';
                 loadingEl.innerText = '目前尚未設定逃生路線圖網址';
-            }
-
-            const accessImgBox = document.getElementById('access-equipment-img-box');
-            const accessImgEl = document.getElementById('access-equipment-img');
-            const accessImgUrl = normalizeDriveImgUrl(indicatorData.accessImg);
-            if (accessImgBox && accessImgEl) {
-                if (accessImgUrl) {
-                    accessImgEl.onerror = () => {
-                        accessImgBox.style.display = 'none';
-                    };
-                    accessImgEl.src = accessImgUrl;
-                    accessImgBox.style.display = 'block';
-                } else {
-                    accessImgBox.style.display = 'none';
-                }
             }
 
             if (indicatorData.legalText) {
