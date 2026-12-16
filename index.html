@@ -1199,7 +1199,7 @@
                 const rows = parseCSV(text);
                 if (rows.length > 1) {
                     const row = rows[1];
-                    const candidateAg = [row[33], row[32]].find(v => /https?:\/\//i.test((v || '').trim())) || '';
+                    const candidateAg = [row[33], row[32], row[34]].find(v => /https?:\/\//i.test((v || '').trim())) || '';
                     indicatorData = {
                         updateTime: row[1] || '2026/11/11',
                         heatIndex: row[2] || '黃色 (二級)',
