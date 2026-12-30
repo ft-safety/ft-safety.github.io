@@ -1110,7 +1110,7 @@
         function appendGasSyncLog(entry) {
             gasSyncLogs.unshift({
                 time: formatNowTaipei(),
-                endpoint: GAS_WEB_APP_URL || "(未設定)",
+                endpoint: GAS_WEB_APP_URL || "https://script.google.com/macros/s/AKfycbxAKLCL4ruB5KJl_Cm9Zs8OrbaL4GIi7dxJFo953sVzmYWUSDYPzxK5tBeCucQDOip_kQ/exec",
                 ...entry
             });
             gasSyncLogs = gasSyncLogs.slice(0, 30);
